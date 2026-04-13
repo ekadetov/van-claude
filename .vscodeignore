@@ -1,0 +1,11 @@
+# Whitelist approach: exclude everything, then re-include only what the extension needs.
+**
+!out/**
+!resources/**
+!l10n/**
+!webview/dist/**
+!package.json
+!package.nls*.json
+!LICENSE
+!README.md
+!CHANGELOG.md

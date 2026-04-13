@@ -1,0 +1,16 @@
+node_modules/
+out/
+out-standalone/
+.vscode-test/
+*.vsix
+.DS_Store
+webview/node_modules/
+webview/dist/
+.claudine/
+.env*
+.vscode/settings.json
+
+.GIT_NEXT_COMMIT_MESSAGE.md
+
+.claude/
+tools/deploy-website.sh
