@@ -14,3 +14,4 @@ webview/dist/
 
 .claude/
 tools/deploy-website.sh
+.worktrees/
