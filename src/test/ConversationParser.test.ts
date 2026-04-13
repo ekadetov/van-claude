@@ -298,7 +298,7 @@ describe('ConversationParser', () => {
       const result = await parseContent(fixtures.rateLimitToolResultConversation);
       expect(result).not.toBeNull();
       expect(result!.isRateLimited).toBe(true);
-      expect(result!.rateLimitResetDisplay).toBe('2:30pm (America/New_York)');
+      expect(result!.rateLimitResetDisplay).toBe('11:59pm (America/New_York)');
     });
 
     it('does not flag resolved rate limits (new activity after limit)', async () => {

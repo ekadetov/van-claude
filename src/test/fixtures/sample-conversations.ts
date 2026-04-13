@@ -349,7 +349,7 @@ export const rateLimitToolResultConversation = [
     isSidechain: false,
     message: {
       role: 'user',
-      content: [{ type: 'tool_result', content: "You've hit your limit \u00b7 resets 2:30pm (America/New_York)" }],
+      content: [{ type: 'tool_result', content: "You've hit your limit \u00b7 resets 11:59pm (America/New_York)" }],
     },
   }),
 ].join('\n');

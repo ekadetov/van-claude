@@ -6,7 +6,7 @@ const path = require('path');
 
 const CHANGELOG_VERSION_REGEX = /^## \[(\d+)\.(\d+)\.(\d+)\]/m;
 const UNRELEASED_REGEX = /^## \[Unreleased\]/im;
-const VSIX_NAME_REGEX = /^claudine-(\d+)\.(\d+)\.(\d+)\.vsix$/;
+const VSIX_NAME_REGEX = /^van-claude-(\d+)\.(\d+)\.(\d+)\.vsix$/;
 
 function compareSemverParts(a, b) {
   for (let i = 0; i < 3; i += 1) {
@@ -54,7 +54,7 @@ function parseVsixVersion(filePath) {
   };
 }
 
-function findLatestClaudineVsix(paths) {
+function findLatestVanClaudeVsix(paths) {
   let best = null;
 
   for (const filePath of paths) {
@@ -67,17 +67,17 @@ function findLatestClaudineVsix(paths) {
   }
 
   if (!best) {
-    throw new Error('No VSIX files found matching claudine-x.y.z.vsix');
+    throw new Error('No VSIX files found matching van-claude-x.y.z.vsix');
   }
 
   return best.filePath;
 }
 
-function findLatestClaudineVsixInDir(directoryPath) {
+function findLatestVanClaudeVsixInDir(directoryPath) {
   const entries = fs.readdirSync(directoryPath)
     .map((entry) => path.join(directoryPath, entry));
 
-  return findLatestClaudineVsix(entries);
+  return findLatestVanClaudeVsix(entries);
 }
 
 function runCli() {
@@ -91,7 +91,7 @@ function runCli() {
 
   if (command === 'latest-vsix') {
     const directoryPath = process.argv[3] || process.cwd();
-    console.log(findLatestClaudineVsixInDir(directoryPath));
+    console.log(findLatestVanClaudeVsixInDir(directoryPath));
     return;
   }
 
@@ -106,6 +106,6 @@ if (require.main === module) {
 module.exports = {
   extractLatestChangelogVersion,
   readLatestChangelogVersion,
-  findLatestClaudineVsix,
-  findLatestClaudineVsixInDir,
+  findLatestVanClaudeVsix,
+  findLatestVanClaudeVsixInDir,
 };
