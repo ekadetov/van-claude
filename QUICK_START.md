@@ -1,16 +1,16 @@
 # Quick Start
 
-Get up and running with Claudine in under 2 minutes.
+Get up and running with Van Claude in under 2 minutes.
 
 ## 1. Install
 
 Open VS Code, press `Cmd+Shift+X` (or `Ctrl+Shift+X`), search for **Claudine**, and click **Install**.
 
-> Claudine requires the [Claude Code](https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code) extension. Install it first if you haven't already.
+> Van Claude requires the [Claude Code](https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code) extension. Install it first if you haven't already.
 
 ## 2. Open the Board
 
-Press `Cmd+Shift+K` (or `Ctrl+Shift+K`) to open the Claudine kanban board. It appears in the bottom panel alongside Terminal and Problems.
+Press `Cmd+Shift+K` (or `Ctrl+Shift+K`) to open the Van Claude kanban board. It appears in the bottom panel alongside Terminal and Problems.
 
 ## 3. Start a Conversation
 
@@ -55,10 +55,10 @@ Replace `Cmd` with `Ctrl` on Windows/Linux.
 
 ## 7. Go Further
 
-- **Standalone mode** — Run `npm run standalone` to use Claudine in the browser without VS Code
+- **Standalone mode** — Run `npm run standalone` to use Van Claude in the browser without VS Code
 - **Export** — Save your board as CSV, JSON, or Trello format
-- **Agent integration** — Let Claude Code agents control the board automatically via `CLAUDINE.AGENTS.md`
+- **Agent integration** — Let Claude Code agents control the board automatically via `VAN-CLAUDE.AGENTS.md`
 
 ---
 
-Questions? Open an issue at [github.com/salam/claudine](https://github.com/salam/claudine/issues).
+Questions? Open an issue at [github.com/salam/claudine](https://github.com/ekadetov/van-claude/issues).

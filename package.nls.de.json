@@ -46,11 +46,11 @@
   "walkthrough.installClaude.title": "Claude Code installieren",
   "walkthrough.installClaude.description": "Claudine benötigt die Claude Code-Erweiterung, um Unterhaltungen zu erkennen.\n\n[Erweiterungen öffnen](command:workbench.extensions.search?%22anthropic.claude-code%22)",
   "walkthrough.findBoard.title": "Board öffnen",
-  "walkthrough.findBoard.description": "Öffnen Sie das Claudine-Kanban-Board, um Ihre Unterhaltungen auf einen Blick zu sehen.\n\n[Claudine-Board öffnen](command:claudine.openKanban)",
+  "walkthrough.findBoard.description": "Öffnen Sie das Claudine-Kanban-Board, um Ihre Unterhaltungen auf einen Blick zu sehen.\n\n[Claudine-Board öffnen](command:van-claude.openKanban)",
   "walkthrough.startConversation.title": "Eine Unterhaltung starten",
-  "walkthrough.startConversation.description": "Erstellen Sie Ihre erste Claude Code-Unterhaltung. Sie erscheint automatisch auf dem Board.\n\n[Neue Unterhaltung](command:claudine.newConversation)",
+  "walkthrough.startConversation.description": "Erstellen Sie Ihre erste Claude Code-Unterhaltung. Sie erscheint automatisch auf dem Board.\n\n[Neue Unterhaltung](command:van-claude.newConversation)",
   "walkthrough.keyFeatures.title": "Wichtige Funktionen erkunden",
-  "walkthrough.keyFeatures.description": "Suche, Filter, Drag-and-Drop und Tastenkürzel zum Verwalten Ihres Boards.\n\n[Unterhaltungen durchsuchen](command:claudine.searchConversations)",
+  "walkthrough.keyFeatures.description": "Suche, Filter, Drag-and-Drop und Tastenkürzel zum Verwalten Ihres Boards.\n\n[Unterhaltungen durchsuchen](command:van-claude.searchConversations)",
   "walkthrough.agentIntegration.title": "Agenten-Integration einrichten",
-  "walkthrough.agentIntegration.description": "Lassen Sie Claude Code-Agenten das Board automatisch steuern.\n\n[Agenten-Integration einrichten](command:claudine.setupAgentIntegration)"
+  "walkthrough.agentIntegration.description": "Lassen Sie Claude Code-Agenten das Board automatisch steuern.\n\n[Agenten-Integration einrichten](command:van-claude.setupAgentIntegration)"
 }

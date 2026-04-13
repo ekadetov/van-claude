@@ -2,7 +2,7 @@
 
 ## Problem
 
-When Claudine can't match VSCode workspace folders to Claude Code project directories (e.g. no workspace open, or mismatched paths), it falls back to scanning **all** projects under `~/.claude/projects/`. This silently shows conversations from unrelated workspaces on the board, confusing the user.
+When Van Claude can't match VSCode workspace folders to Claude Code project directories (e.g. no workspace open, or mismatched paths), it falls back to scanning **all** projects under `~/.claude/projects/`. This silently shows conversations from unrelated workspaces on the board, confusing the user.
 
 ## Solution
 
@@ -125,7 +125,7 @@ Add to `package.json` contributes.configuration:
 
 ```json
 {
-  "claudine.monitoredWorkspace": {
+  "van-claude.monitoredWorkspace": {
     "type": "object",
     "default": { "mode": "auto" },
     "description": "Which workspace path(s) to monitor for Claude Code conversations"
@@ -151,7 +151,7 @@ Add to `package.json` contributes.configuration:
 | `webview/src/stores/conversations.ts` | Update default settings to include `monitoredWorkspace` and `detectedWorkspacePaths` |
 | `src/providers/KanbanViewProvider.ts` | Handle `browseWorkspaceFolder` message; read/write new setting; include detected paths in settings |
 | `src/providers/ClaudeCodeWatcher.ts` | Read `monitoredWorkspace` config in `getProjectDirsToScan()` to override workspace folder logic |
-| `package.json` | Add `claudine.monitoredWorkspace` configuration property |
+| `package.json` | Add `van-claude.monitoredWorkspace` configuration property |
 
 ## Testing
 

@@ -27,7 +27,7 @@ const ctx = await esbuild.context({
   sourcesContent: false,
   platform: 'node',
   target: 'node18',
-  outfile: 'out-standalone/claudine.js',
+  outfile: 'out-standalone/van-claude.js',
   external: [
     // Native modules that shouldn't be bundled
     'fsevents',

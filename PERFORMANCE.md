@@ -1,4 +1,4 @@
-# Performance Audit — Claudine VSCode Extension
+# Performance Audit — Van Claude VSCode Extension
 
 Comprehensive analysis of computational efficiency, memory usage, resource leaks, power consumption, and UX degradation scenarios.
 

@@ -4,7 +4,7 @@ import { FOCUS_DETECTION_DEBOUNCE_MS, FOCUS_SUPPRESS_DURATION_MS, REPLACEMENT_GU
 
 /**
  * Manages the bidirectional mapping between Claude Code editor tabs and
- * Claudine conversation IDs.  Handles tab focus detection, stale tab
+ * Van Claude conversation IDs.  Handles tab focus detection, stale tab
  * cleanup, and restored-shell-tab replacement.
  */
 export class TabManager {

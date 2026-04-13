@@ -3,7 +3,7 @@ import { writable, derived } from 'svelte/store';
 export type ThemePreference = 'auto' | 'dark' | 'light';
 export type ResolvedTheme = 'dark' | 'light';
 
-const STORAGE_KEY = 'claudine-theme-pref';
+const STORAGE_KEY = 'van-claude-theme-pref';
 
 function loadPreference(): ThemePreference {
   try {

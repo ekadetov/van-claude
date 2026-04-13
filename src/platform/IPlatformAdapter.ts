@@ -59,27 +59,27 @@ export interface IPlatformAdapter {
   // ── Configuration ────────────────────────────────────────────────
 
   /**
-   * Read a Claudine configuration value.
-   * Replaces `vscode.workspace.getConfiguration('claudine').get<T>(key, default)`.
+   * Read a Van Claude configuration value.
+   * Replaces `vscode.workspace.getConfiguration('van-claude').get<T>(key, default)`.
    */
   getConfig<T>(key: string, defaultValue: T): T;
 
   /**
-   * Write a Claudine configuration value.
-   * Replaces `vscode.workspace.getConfiguration('claudine').update(key, value, Global)`.
+   * Write a Van Claude configuration value.
+   * Replaces `vscode.workspace.getConfiguration('van-claude').update(key, value, Global)`.
    */
   setConfig<T>(key: string, value: T): Promise<void>;
 
   /**
-   * Read a per-workspace configuration value from `.claudine/workspace-settings.json`
+   * Read a per-workspace configuration value from `.van-claude/workspace-settings.json`
    * in the first workspace folder root. Falls back to defaultValue when the file
    * doesn't exist or the key is missing.
    */
   getWorkspaceLocalConfig<T>(key: string, defaultValue: T): T;
 
   /**
-   * Write a per-workspace configuration value to `.claudine/workspace-settings.json`
-   * in the first workspace folder root. The `.claudine/` directory is gitignored.
+   * Write a per-workspace configuration value to `.van-claude/workspace-settings.json`
+   * in the first workspace folder root. The `.van-claude/` directory is gitignored.
    */
   setWorkspaceLocalConfig<T>(key: string, value: T): Promise<void>;
 

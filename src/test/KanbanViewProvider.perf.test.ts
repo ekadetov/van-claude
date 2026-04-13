@@ -268,14 +268,14 @@ describe('KanbanViewProvider — regression tests', () => {
         writable: true,
       });
 
-      const view = createMockWebviewView('claudine.kanbanView');
+      const view = createMockWebviewView('van-claude.kanbanView');
       provider.resolveWebviewView(view as never, {} as never, {} as never);
 
       expect(onDidChangeTabGroupsFn).toHaveBeenCalled();
     });
 
     it('calls detectFocusedConversation when sidebar becomes visible', () => {
-      const view = createMockWebviewView('claudine.kanbanView');
+      const view = createMockWebviewView('van-claude.kanbanView');
       provider.resolveWebviewView(view as never, {} as never, {} as never);
 
       const tabManager = tabManagerInstances.at(-1)!;
@@ -291,8 +291,8 @@ describe('KanbanViewProvider — regression tests', () => {
   // BUG4d — stale webview listeners must not react after the same view is resolved again.
   describe('BUG4d — stale webview disposal', () => {
     it('ignores messages from the previously resolved view instance', () => {
-      const firstView = createMockWebviewView('claudine.kanbanView');
-      const secondView = createMockWebviewView('claudine.kanbanView');
+      const firstView = createMockWebviewView('van-claude.kanbanView');
+      const secondView = createMockWebviewView('van-claude.kanbanView');
       provider.resolveWebviewView(firstView as never, {} as never, {} as never);
       const firstToken = extractTokenFromHtml(firstView.webview.html);
       provider.resolveWebviewView(secondView as never, {} as never, {} as never);
@@ -310,7 +310,7 @@ describe('KanbanViewProvider — regression tests', () => {
   // BUG4d — placement is VS Code-managed, so deprecated viewLocation writes must be ignored.
   describe('BUG4d — deprecated viewLocation setting writes are ignored', () => {
     it('does not persist viewLocation when webview sends updateSetting', async () => {
-      const panelView = createMockWebviewView('claudine.kanbanView');
+      const panelView = createMockWebviewView('van-claude.kanbanView');
       provider.resolveWebviewView(panelView as never, {} as never, {} as never);
       const panelToken = extractTokenFromHtml(panelView.webview.html);
 

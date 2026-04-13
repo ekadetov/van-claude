@@ -47,9 +47,9 @@ function parseStandaloneArgs(argv: string[]): StandaloneArgs {
 
 function printStandaloneHelp() {
   console.log(`
-Usage: claudine standalone [options]
+Usage: van-claude standalone [options]
 
-Start the Claudine web server and open the kanban board in your browser.
+Start the Van Claude web server and open the kanban board in your browser.
 
 Options:
   -p, --port <number>   Port to listen on (default: ${DEFAULT_PORT})
@@ -102,7 +102,7 @@ function printHelp() {
   console.log(`
 Claudine v${VERSION} — Kanban board for Claude Code conversations
 
-Usage: claudine <command> [options]
+Usage: van-claude <command> [options]
 
 Commands:
   standalone    Start the web server (browser-based board)
@@ -111,7 +111,7 @@ Options:
   -v, --version   Show version
   -h, --help      Show this help
 
-Run claudine <command> --help for command-specific options.
+Run van-claude <command> --help for command-specific options.
 `);
 }
 

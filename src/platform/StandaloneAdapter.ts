@@ -11,9 +11,9 @@ import {
 } from './IPlatformAdapter';
 
 /**
- * Default Claudine config directory for standalone mode.
+ * Default Van Claude config directory for standalone mode.
  */
-const CLAUDINE_HOME = path.join(os.homedir(), '.claudine');
+const VAN_CLAUDE_HOME = path.join(os.homedir(), '.van-claude');
 
 /**
  * Node.js implementation of the platform adapter for standalone mode.
@@ -28,8 +28,8 @@ export class StandaloneAdapter implements IPlatformAdapter {
   private _configPath: string;
 
   constructor() {
-    this._configPath = path.join(CLAUDINE_HOME, 'config.json');
-    this._globalStatePath = path.join(CLAUDINE_HOME, 'global-state.json');
+    this._configPath = path.join(VAN_CLAUDE_HOME, 'config.json');
+    this._globalStatePath = path.join(VAN_CLAUDE_HOME, 'global-state.json');
     this.loadConfig();
     this.loadGlobalState();
   }
@@ -126,7 +126,7 @@ export class StandaloneAdapter implements IPlatformAdapter {
 
   async setConfig<T>(key: string, value: T): Promise<void> {
     this._config[key] = value;
-    await this.ensureDirectory(CLAUDINE_HOME);
+    await this.ensureDirectory(VAN_CLAUDE_HOME);
     await fs.promises.writeFile(
       this._configPath,
       JSON.stringify(this._config, null, 2)
@@ -175,7 +175,7 @@ export class StandaloneAdapter implements IPlatformAdapter {
 
   async setGlobalState<T>(key: string, value: T): Promise<void> {
     this._globalState[key] = value;
-    await this.ensureDirectory(CLAUDINE_HOME);
+    await this.ensureDirectory(VAN_CLAUDE_HOME);
     await fs.promises.writeFile(
       this._globalStatePath,
       JSON.stringify(this._globalState, null, 2)
@@ -187,7 +187,7 @@ export class StandaloneAdapter implements IPlatformAdapter {
   async getSecret(key: string): Promise<string | undefined> {
     // Simple encrypted-file approach for standalone mode.
     // A production version could use `keytar` for OS keychain access.
-    const secretsPath = path.join(CLAUDINE_HOME, '.secrets.json');
+    const secretsPath = path.join(VAN_CLAUDE_HOME, '.secrets.json');
     try {
       if (fs.existsSync(secretsPath)) {
         const secrets = JSON.parse(fs.readFileSync(secretsPath, 'utf-8'));
@@ -200,7 +200,7 @@ export class StandaloneAdapter implements IPlatformAdapter {
   }
 
   async setSecret(key: string, value: string): Promise<void> {
-    const secretsPath = path.join(CLAUDINE_HOME, '.secrets.json');
+    const secretsPath = path.join(VAN_CLAUDE_HOME, '.secrets.json');
     let secrets: Record<string, string> = {};
     try {
       if (fs.existsSync(secretsPath)) {
@@ -210,14 +210,14 @@ export class StandaloneAdapter implements IPlatformAdapter {
       // Ignore
     }
     secrets[key] = value;
-    await this.ensureDirectory(CLAUDINE_HOME);
+    await this.ensureDirectory(VAN_CLAUDE_HOME);
     await fs.promises.writeFile(secretsPath, JSON.stringify(secrets, null, 2));
   }
 
   // ── Storage paths ────────────────────────────────────────────────
 
   getGlobalStoragePath(): string {
-    return path.join(CLAUDINE_HOME, 'storage');
+    return path.join(VAN_CLAUDE_HOME, 'storage');
   }
 
   /** Standalone mode: return null to scan all projects. */

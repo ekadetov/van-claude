@@ -29,12 +29,12 @@ export type AgentIntegrationState = 'missing' | 'unreferenced' | 'ok';
 
 /**
  * Pure check: determines the agent integration status for a workspace root.
- * Returns 'missing' when CLAUDINE.AGENTS.md does not exist,
+ * Returns 'missing' when VAN-CLAUDE.AGENTS.md does not exist,
  * 'unreferenced' when it exists but neither AGENTS.md nor CLAUDE.md mention it,
  * or 'ok' when everything is wired up.
  */
 export function getAgentIntegrationState(wsRoot: string): AgentIntegrationState {
-  const agentsFilePath = path.join(wsRoot, 'CLAUDINE.AGENTS.md');
+  const agentsFilePath = path.join(wsRoot, 'VAN-CLAUDE.AGENTS.md');
   if (!fs.existsSync(agentsFilePath)) {
     return 'missing';
   }
@@ -43,7 +43,7 @@ export function getAgentIntegrationState(wsRoot: string): AgentIntegrationState 
     const filePath = path.join(wsRoot, name);
     if (fs.existsSync(filePath)) {
       const content = fs.readFileSync(filePath, 'utf-8');
-      if (content.includes('CLAUDINE.AGENTS.md')) {
+      if (content.includes('VAN-CLAUDE.AGENTS.md')) {
         return 'ok';
       }
     }
@@ -78,7 +78,7 @@ export async function activate(context: vscode.ExtensionContext) {
   // conversations from being re-injected after setConversations() cleans up.
   await stateManager.ready;
 
-  // Watch for agent commands in .claudine/commands.jsonl
+  // Watch for agent commands in .van-claude/commands.jsonl
   commandProcessor = new CommandProcessor(stateManager, platform);
   commandProcessor.startWatching();
 
@@ -98,41 +98,41 @@ export async function activate(context: vscode.ExtensionContext) {
   kanbanProvider.setSecretStorage(context.secrets);
 
   // One-time migration: move API key from plaintext settings to encrypted secret storage
-  const legacyKey = vscode.workspace.getConfiguration('claudine').get<string>('imageGenerationApiKey', '');
+  const legacyKey = vscode.workspace.getConfiguration('van-claude').get<string>('imageGenerationApiKey', '');
   if (legacyKey) {
     await context.secrets.store('imageGenerationApiKey', legacyKey);
-    await vscode.workspace.getConfiguration('claudine').update('imageGenerationApiKey', undefined, vscode.ConfigurationTarget.Global);
+    await vscode.workspace.getConfiguration('van-claude').update('imageGenerationApiKey', undefined, vscode.ConfigurationTarget.Global);
   }
 
-  // Register the Claudine webview once; VS Code persists placement when users move the view.
+  // Register the Van Claude webview once; VS Code persists placement when users move the view.
   const webviewOptions = { webviewOptions: { retainContextWhenHidden: true } };
   context.subscriptions.push(
-    vscode.window.registerWebviewViewProvider('claudine.kanbanView', kanbanProvider, webviewOptions)
+    vscode.window.registerWebviewViewProvider('van-claude.kanbanView', kanbanProvider, webviewOptions)
   );
 
   // Register commands
   context.subscriptions.push(
-    vscode.commands.registerCommand('claudine.openKanban', () => {
-      vscode.commands.executeCommand('claudine.kanbanView.focus');
+    vscode.commands.registerCommand('van-claude.openKanban', () => {
+      vscode.commands.executeCommand('van-claude.kanbanView.focus');
     })
   );
 
   context.subscriptions.push(
-    vscode.commands.registerCommand('claudine.refresh', () => {
+    vscode.commands.registerCommand('van-claude.refresh', () => {
       provider.refresh();
       kanbanProvider.refresh();
     })
   );
 
   context.subscriptions.push(
-    vscode.commands.registerCommand('claudine.closeEmptyClaudeTabs', () => {
+    vscode.commands.registerCommand('van-claude.closeEmptyClaudeTabs', () => {
       kanbanProvider.closeEmptyClaudeTabs();
     })
   );
 
   // Open Conversation — QuickPick list of all conversations
   context.subscriptions.push(
-    vscode.commands.registerCommand('claudine.openConversation', async () => {
+    vscode.commands.registerCommand('van-claude.openConversation', async () => {
       const conversations = stateManager.getConversations();
       if (conversations.length === 0) {
         vscode.window.showInformationMessage(vscode.l10n.t('No conversations found. Start a Claude Code conversation first.'));
@@ -166,7 +166,7 @@ export async function activate(context: vscode.ExtensionContext) {
 
   // Search Conversations — interactive search with filter
   context.subscriptions.push(
-    vscode.commands.registerCommand('claudine.searchConversations', async () => {
+    vscode.commands.registerCommand('van-claude.searchConversations', async () => {
       const query = await vscode.window.showInputBox({
         placeHolder: vscode.l10n.t('Search conversation content...'),
         prompt: vscode.l10n.t('Enter text to search across all conversation JSONL files')
@@ -197,7 +197,7 @@ export async function activate(context: vscode.ExtensionContext) {
 
   // Start New Conversation — input prompt and launch
   context.subscriptions.push(
-    vscode.commands.registerCommand('claudine.newConversation', async () => {
+    vscode.commands.registerCommand('van-claude.newConversation', async () => {
       const prompt = await vscode.window.showInputBox({
         placeHolder: vscode.l10n.t('What would you like Claude to work on?'),
         prompt: vscode.l10n.t('Enter a prompt to start a new Claude Code conversation')
@@ -210,7 +210,7 @@ export async function activate(context: vscode.ExtensionContext) {
 
   // Move Conversation to Status — pick conversation, then pick target status
   context.subscriptions.push(
-    vscode.commands.registerCommand('claudine.moveConversation', async () => {
+    vscode.commands.registerCommand('van-claude.moveConversation', async () => {
       const conversations = stateManager.getConversations().filter(c => c.status !== 'archived');
       if (conversations.length === 0) {
         vscode.window.showInformationMessage(vscode.l10n.t('No active conversations to move.'));
@@ -247,7 +247,7 @@ export async function activate(context: vscode.ExtensionContext) {
 
   // Show Conversations Needing Input — quick filter
   context.subscriptions.push(
-    vscode.commands.registerCommand('claudine.showNeedsInput', async () => {
+    vscode.commands.registerCommand('van-claude.showNeedsInput', async () => {
       const conversations = stateManager.getConversationsByStatus('needs-input');
       if (conversations.length === 0) {
         vscode.window.showInformationMessage(vscode.l10n.t('No conversations need input right now.'));
@@ -269,7 +269,7 @@ export async function activate(context: vscode.ExtensionContext) {
 
   // Show In-Progress Conversations
   context.subscriptions.push(
-    vscode.commands.registerCommand('claudine.showInProgress', async () => {
+    vscode.commands.registerCommand('van-claude.showInProgress', async () => {
       const conversations = stateManager.getConversationsByStatus('in-progress');
       if (conversations.length === 0) {
         vscode.window.showInformationMessage(vscode.l10n.t('No conversations are in progress.'));
@@ -291,7 +291,7 @@ export async function activate(context: vscode.ExtensionContext) {
 
   // Archive Completed Conversations — immediately archive all done/cancelled
   context.subscriptions.push(
-    vscode.commands.registerCommand('claudine.archiveDone', () => {
+    vscode.commands.registerCommand('van-claude.archiveDone', () => {
       stateManager.archiveAllDone();
       kanbanProvider.refresh();
       vscode.window.showInformationMessage(vscode.l10n.t('Archived all completed and cancelled conversations.'));
@@ -300,8 +300,8 @@ export async function activate(context: vscode.ExtensionContext) {
 
   // Toggle AI Summarization
   context.subscriptions.push(
-    vscode.commands.registerCommand('claudine.toggleSummarization', () => {
-      const cfg = vscode.workspace.getConfiguration('claudine');
+    vscode.commands.registerCommand('van-claude.toggleSummarization', () => {
+      const cfg = vscode.workspace.getConfiguration('van-claude');
       const current = cfg.get<boolean>('enableSummarization', false);
       cfg.update('enableSummarization', !current, vscode.ConfigurationTarget.Global).then(() => {
         kanbanProvider.updateSettings();
@@ -315,41 +315,41 @@ export async function activate(context: vscode.ExtensionContext) {
 
   // Toolbar actions — forwarded to webview from title bar buttons
   context.subscriptions.push(
-    vscode.commands.registerCommand('claudine.toggleSearch', () => {
+    vscode.commands.registerCommand('van-claude.toggleSearch', () => {
       kanbanProvider.sendToolbarAction('toggleSearch');
     }),
-    vscode.commands.registerCommand('claudine.toggleFilter', () => {
+    vscode.commands.registerCommand('van-claude.toggleFilter', () => {
       kanbanProvider.sendToolbarAction('toggleFilter');
     }),
-    vscode.commands.registerCommand('claudine.toggleCompactView', () => {
+    vscode.commands.registerCommand('van-claude.toggleCompactView', () => {
       kanbanProvider.sendToolbarAction('toggleCompactView');
     }),
-    vscode.commands.registerCommand('claudine.toggleExpandAll', () => {
+    vscode.commands.registerCommand('van-claude.toggleExpandAll', () => {
       kanbanProvider.sendToolbarAction('toggleExpandAll');
     }),
-    vscode.commands.registerCommand('claudine.toggleArchive', () => {
+    vscode.commands.registerCommand('van-claude.toggleArchive', () => {
       kanbanProvider.sendToolbarAction('toggleArchive');
     }),
-    vscode.commands.registerCommand('claudine.zoomIn', () => {
+    vscode.commands.registerCommand('van-claude.zoomIn', () => {
       kanbanProvider.sendToolbarAction('zoomIn');
     }),
-    vscode.commands.registerCommand('claudine.zoomOut', () => {
+    vscode.commands.registerCommand('van-claude.zoomOut', () => {
       kanbanProvider.sendToolbarAction('zoomOut');
     }),
-    vscode.commands.registerCommand('claudine.zoomReset', () => {
+    vscode.commands.registerCommand('van-claude.zoomReset', () => {
       kanbanProvider.sendToolbarAction('zoomReset');
     }),
-    vscode.commands.registerCommand('claudine.toggleSettingsPanel', () => {
+    vscode.commands.registerCommand('van-claude.toggleSettingsPanel', () => {
       kanbanProvider.sendToolbarAction('toggleSettingsPanel');
     }),
-    vscode.commands.registerCommand('claudine.toggleAbout', () => {
+    vscode.commands.registerCommand('van-claude.toggleAbout', () => {
       kanbanProvider.sendToolbarAction('toggleAbout');
     })
   );
 
   // Regenerate All Icons
   context.subscriptions.push(
-    vscode.commands.registerCommand('claudine.regenerateIcons', async () => {
+    vscode.commands.registerCommand('van-claude.regenerateIcons', async () => {
       await stateManager.clearAllIcons();
       provider.clearPendingIcons();
       provider.refresh();
@@ -357,16 +357,16 @@ export async function activate(context: vscode.ExtensionContext) {
     })
   );
 
-  // Open Settings — jump to Claudine settings in VS Code
+  // Open Settings — jump to Van Claude settings in VS Code
   context.subscriptions.push(
-    vscode.commands.registerCommand('claudine.openSettings', () => {
-      vscode.commands.executeCommand('workbench.action.openSettings', '@ext:claudine.claudine');
+    vscode.commands.registerCommand('van-claude.openSettings', () => {
+      vscode.commands.executeCommand('workbench.action.openSettings', '@ext:ekadetov.van-claude');
     })
   );
 
   // Export Board — save conversations as CSV, JSON, or Trello format
   context.subscriptions.push(
-    vscode.commands.registerCommand('claudine.exportBoard', async () => {
+    vscode.commands.registerCommand('van-claude.exportBoard', async () => {
       const conversations = stateManager.getConversations();
       if (conversations.length === 0) {
         vscode.window.showInformationMessage(vscode.l10n.t('No conversations to export.'));
@@ -376,9 +376,9 @@ export async function activate(context: vscode.ExtensionContext) {
     })
   );
 
-  // Import Board — load conversations from a Claudine JSON export
+  // Import Board — load conversations from a Van Claude JSON export
   context.subscriptions.push(
-    vscode.commands.registerCommand('claudine.importBoard', async () => {
+    vscode.commands.registerCommand('van-claude.importBoard', async () => {
       const imported = await promptImport();
       if (imported) {
         for (const conv of imported) {
@@ -389,26 +389,26 @@ export async function activate(context: vscode.ExtensionContext) {
     })
   );
 
-  // Setup Agent Integration — scaffold CLAUDINE.AGENTS.md into workspace
+  // Setup Agent Integration — scaffold VAN-CLAUDE.AGENTS.md into workspace
   context.subscriptions.push(
-    vscode.commands.registerCommand('claudine.setupAgentIntegration', async () => {
+    vscode.commands.registerCommand('van-claude.setupAgentIntegration', async () => {
       const workspaceFolder = vscode.workspace.workspaceFolders?.[0];
       if (!workspaceFolder) {
         vscode.window.showWarningMessage(vscode.l10n.t('Open a workspace folder first.'));
         return;
       }
-      const targetPath = path.join(workspaceFolder.uri.fsPath, 'CLAUDINE.AGENTS.md');
+      const targetPath = path.join(workspaceFolder.uri.fsPath, 'VAN-CLAUDE.AGENTS.md');
       if (fs.existsSync(targetPath)) {
         const doc = await vscode.workspace.openTextDocument(targetPath);
         await vscode.window.showTextDocument(doc);
         return;
       }
-      const templatePath = path.join(context.extensionPath, 'resources', 'CLAUDINE.AGENTS.md');
+      const templatePath = path.join(context.extensionPath, 'resources', 'VAN-CLAUDE.AGENTS.md');
       const template = fs.readFileSync(templatePath, 'utf-8');
       fs.writeFileSync(targetPath, template);
       const doc = await vscode.workspace.openTextDocument(targetPath);
       await vscode.window.showTextDocument(doc);
-      vscode.window.showInformationMessage(vscode.l10n.t('Created CLAUDINE.AGENTS.md — reference it from your CLAUDE.md to enable agent board control.'));
+      vscode.window.showInformationMessage(vscode.l10n.t('Created VAN-CLAUDE.AGENTS.md — reference it from your CLAUDE.md to enable agent board control.'));
     })
   );
 
@@ -416,8 +416,8 @@ export async function activate(context: vscode.ExtensionContext) {
   const diagnosticChannel = vscode.window.createOutputChannel('Claudine Diagnostics');
   context.subscriptions.push(diagnosticChannel);
   context.subscriptions.push(
-    vscode.commands.registerCommand('claudine.showDiagnostics', async () => {
-      const config = vscode.workspace.getConfiguration('claudine');
+    vscode.commands.registerCommand('van-claude.showDiagnostics', async () => {
+      const config = vscode.workspace.getConfiguration('van-claude');
       const conversations = stateManager.getConversations();
       const statusCounts: Record<string, number> = {};
       for (const c of conversations) {
@@ -460,7 +460,7 @@ export async function activate(context: vscode.ExtensionContext) {
 
   // Focus Active Claude Tab
   context.subscriptions.push(
-    vscode.commands.registerCommand('claudine.focusClaude', async () => {
+    vscode.commands.registerCommand('van-claude.focusClaude', async () => {
       const focused = await kanbanProvider.focusAnyClaudeTab();
       if (!focused) {
         vscode.window.showInformationMessage(vscode.l10n.t('No Claude Code tab is open. Use "Claudine: Open Conversation" to open one.'));
@@ -469,9 +469,9 @@ export async function activate(context: vscode.ExtensionContext) {
   );
 
   // First-run welcome notification
-  const hasSeenWelcome = context.globalState.get<boolean>('claudine.hasSeenWelcome', false);
+  const hasSeenWelcome = context.globalState.get<boolean>('van-claude.hasSeenWelcome', false);
   if (!hasSeenWelcome) {
-    context.globalState.update('claudine.hasSeenWelcome', true);
+    context.globalState.update('van-claude.hasSeenWelcome', true);
     const walkthroughAction = vscode.l10n.t('Open Walkthrough');
     const openAction = vscode.l10n.t('Open Claudine');
     vscode.window.showInformationMessage(
@@ -482,11 +482,11 @@ export async function activate(context: vscode.ExtensionContext) {
       if (selection === walkthroughAction) {
         vscode.commands.executeCommand(
           'workbench.action.openWalkthrough',
-          'claudine.claudine#claudine.gettingStarted',
+          'ekadetov.van-claude#claudine.gettingStarted',
           true
         );
       } else if (selection === openAction) {
-        vscode.commands.executeCommand('claudine.openKanban');
+        vscode.commands.executeCommand('van-claude.openKanban');
       }
     });
   }
@@ -497,16 +497,16 @@ export async function activate(context: vscode.ExtensionContext) {
 
   // Command for the "not referenced" reminder — opens the file and shows a popup
   context.subscriptions.push(
-    vscode.commands.registerCommand('claudine.remindAgentReference', async () => {
+    vscode.commands.registerCommand('van-claude.remindAgentReference', async () => {
       const wsRoot = vscode.workspace.workspaceFolders?.[0]?.uri.fsPath;
       if (!wsRoot) return;
-      const targetPath = path.join(wsRoot, 'CLAUDINE.AGENTS.md');
+      const targetPath = path.join(wsRoot, 'VAN-CLAUDE.AGENTS.md');
       if (fs.existsSync(targetPath)) {
         const doc = await vscode.workspace.openTextDocument(targetPath);
         await vscode.window.showTextDocument(doc);
       }
       vscode.window.showWarningMessage(
-        vscode.l10n.t('CLAUDINE.AGENTS.md is not referenced in AGENTS.md or CLAUDE.md. Add a reference so Claude Code agents can discover it.')
+        vscode.l10n.t('VAN-CLAUDE.AGENTS.md is not referenced in AGENTS.md or CLAUDE.md. Add a reference so Claude Code agents can discover it.')
       );
     })
   );
@@ -522,17 +522,17 @@ export async function activate(context: vscode.ExtensionContext) {
     const state = getAgentIntegrationState(wsRoot);
 
     if (state === 'missing') {
-      agentStatusBar.text = '$(plug) Claudine Agents';
-      agentStatusBar.tooltip = vscode.l10n.t('Set up CLAUDINE.AGENTS.md so Claude Code agents can control the board');
-      agentStatusBar.command = 'claudine.setupAgentIntegration';
+      agentStatusBar.text = '$(plug) Van Claude Agents';
+      agentStatusBar.tooltip = vscode.l10n.t('Set up VAN-CLAUDE.AGENTS.md so Claude Code agents can control the board');
+      agentStatusBar.command = 'van-claude.setupAgentIntegration';
       agentStatusBar.show();
       return;
     }
 
     if (state === 'unreferenced') {
-      agentStatusBar.text = '$(warning) Claudine Agents';
-      agentStatusBar.tooltip = vscode.l10n.t('CLAUDINE.AGENTS.md is not referenced in AGENTS.md or CLAUDE.md — click to fix');
-      agentStatusBar.command = 'claudine.remindAgentReference';
+      agentStatusBar.text = '$(warning) Van Claude Agents';
+      agentStatusBar.tooltip = vscode.l10n.t('VAN-CLAUDE.AGENTS.md is not referenced in AGENTS.md or CLAUDE.md — click to fix');
+      agentStatusBar.command = 'van-claude.remindAgentReference';
       agentStatusBar.show();
       return;
     }
@@ -546,7 +546,7 @@ export async function activate(context: vscode.ExtensionContext) {
 
   // Re-evaluate whenever relevant markdown files change
   const agentFileWatcher = vscode.workspace.createFileSystemWatcher(
-    new vscode.RelativePattern(vscode.workspace.workspaceFolders?.[0] ?? '', '{CLAUDINE.AGENTS.md,AGENTS.md,CLAUDE.md}')
+    new vscode.RelativePattern(vscode.workspace.workspaceFolders?.[0] ?? '', '{VAN-CLAUDE.AGENTS.md,AGENTS.md,CLAUDE.md}')
   );
   agentFileWatcher.onDidCreate(() => refreshAgentStatusBar());
   agentFileWatcher.onDidChange(() => refreshAgentStatusBar());
@@ -576,7 +576,7 @@ export async function activate(context: vscode.ExtensionContext) {
         vscode.l10n.t('Rate limit hit — resets {0}', resetDisplay)
       );
       // Schedule auto-restart if the setting is enabled
-      const autoRestart = vscode.workspace.getConfiguration('claudine').get<boolean>('autoRestartAfterRateLimit', false);
+      const autoRestart = vscode.workspace.getConfiguration('van-claude').get<boolean>('autoRestartAfterRateLimit', false);
       if (autoRestart && conv.rateLimitResetTime) {
         kanbanProvider.scheduleAutoRestart(conv.rateLimitResetTime);
       }
@@ -589,7 +589,7 @@ export async function activate(context: vscode.ExtensionContext) {
   // Listen for configuration changes
   context.subscriptions.push(
     vscode.workspace.onDidChangeConfiguration(e => {
-      if (e.affectsConfiguration('claudine')) {
+      if (e.affectsConfiguration('van-claude')) {
         kanbanProvider.updateSettings();
       }
     })
@@ -604,7 +604,7 @@ export async function activate(context: vscode.ExtensionContext) {
   });
 
   // Public API for other extensions
-  // Usage: const claudine = vscode.extensions.getExtension('claudine.claudine')?.exports;
+  // Usage: const claudine = vscode.extensions.getExtension('ekadetov.van-claude')?.exports;
   return {
     getConversations: () => stateManager.getConversations(),
     getConversation: (id: string) => stateManager.getConversation(id),

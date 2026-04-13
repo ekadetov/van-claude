@@ -23,8 +23,8 @@ We will acknowledge receipt within 48 hours and aim to release a fix within 7 da
 
 ### Data Handling
 
-- Claudine reads Claude Code JSONL session files from `~/.claude/projects/` (read-only)
-- Board state is stored in `.claudine/state.json` within each workspace
+- Van Claude reads Claude Code JSONL session files from `~/.claude/projects/` (read-only)
+- Board state is stored in `.van-claude/state.json` within each workspace
 - No conversation data is sent to external servers by the extension itself
 
 ### API Keys
@@ -46,4 +46,4 @@ We will acknowledge receipt within 48 hours and aim to release a fix within 7 da
 
 ## Scope
 
-This policy covers the Claudine VS Code extension (`claudine.claudine`). Vulnerabilities in dependencies should be reported to the respective maintainers.
+This policy covers the Van Claude VS Code extension (`claudine.claudine`). Vulnerabilities in dependencies should be reported to the respective maintainers.

@@ -21,7 +21,7 @@ function toPhpSingleQuotedString(value: string): string {
 runIfPhpAvailable("Newsletter subscribe PHP endpoint", () => {
   it("creates SQLite storage file for valid POST submissions", () => {
     // BUG6: regression guard for environments where SQLite file was not created.
-    const temporaryStorageDirectory = mkdtempSync(path.join(tmpdir(), "claudine-subscribe-"));
+    const temporaryStorageDirectory = mkdtempSync(path.join(tmpdir(), "van-claude-subscribe-"));
     const scriptPath = path.resolve("website/public/subscribe.php");
     const phpCode = [
       '$_SERVER["REQUEST_METHOD"]="POST";',

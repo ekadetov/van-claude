@@ -24,9 +24,9 @@ import {
 } from '../constants';
 
 export class KanbanViewProvider implements vscode.WebviewViewProvider {
-  public static readonly viewType = 'claudine.kanbanView';
+  public static readonly viewType = 'van-claude.kanbanView';
   private static readonly _version: string =
-    vscode.extensions?.getExtension('claudine.claudine')?.packageJSON?.version ?? '';
+    vscode.extensions?.getExtension('ekadetov.van-claude')?.packageJSON?.version ?? '';
 
   private _views = new Map<string, {
     view: vscode.WebviewView;
@@ -189,7 +189,7 @@ export class KanbanViewProvider implements vscode.WebviewViewProvider {
       }
 
       case 'toggleSummarization': {
-        const cfg = vscode.workspace.getConfiguration('claudine');
+        const cfg = vscode.workspace.getConfiguration('van-claude');
         const current = cfg.get<boolean>('enableSummarization', false);
         cfg.update('enableSummarization', !current, vscode.ConfigurationTarget.Global).then(() => {
           this.updateSettings();
@@ -222,7 +222,7 @@ export class KanbanViewProvider implements vscode.WebviewViewProvider {
             this._provider.refresh();
           });
         } else if (ALLOWED_SETTING_KEYS.includes(message.key)) {
-          const config = vscode.workspace.getConfiguration('claudine');
+          const config = vscode.workspace.getConfiguration('van-claude');
           config.update(message.key, message.value, vscode.ConfigurationTarget.Global).then(() => {
             this.updateSettings();
             if (message.key === 'monitorWorktrees') {
@@ -253,7 +253,7 @@ export class KanbanViewProvider implements vscode.WebviewViewProvider {
         break;
 
       case 'setupAgentIntegration':
-        vscode.commands.executeCommand('claudine.setupAgentIntegration');
+        vscode.commands.executeCommand('van-claude.setupAgentIntegration');
         break;
 
       case 'testApiConnection':
@@ -282,7 +282,7 @@ export class KanbanViewProvider implements vscode.WebviewViewProvider {
       }
 
       case 'toggleAutoRestart': {
-        const cfg = vscode.workspace.getConfiguration('claudine');
+        const cfg = vscode.workspace.getConfiguration('van-claude');
         const current = cfg.get<boolean>('autoRestartAfterRateLimit', false);
         cfg.update('autoRestartAfterRateLimit', !current, vscode.ConfigurationTarget.Global).then(() => {
           this.updateSettings();
@@ -569,7 +569,7 @@ export class KanbanViewProvider implements vscode.WebviewViewProvider {
         'column.archived': t('Archived'),
         'board.emptyTitle': t('Welcome to Claudine'),
         'board.emptyStep1': t('Open a Claude Code editor'),
-        'board.emptyStep2': t('Start a conversation — Claudine will pick it up in real time'),
+        'board.emptyStep2': t('Start a conversation — Van Claude will pick it up in real time'),
         'board.emptyStep3': t('Drag cards between columns to track progress'),
         'board.quickIdea': t('Quick idea...'),
         'board.addIdea': t('Add idea'),
@@ -615,7 +615,7 @@ export class KanbanViewProvider implements vscode.WebviewViewProvider {
   }
 
   public async updateSettings() {
-    const config = vscode.workspace.getConfiguration('claudine');
+    const config = vscode.workspace.getConfiguration('van-claude');
     const apiKey = await this._secrets?.get('imageGenerationApiKey') ?? '';
     const settings: ClaudineSettings = {
       imageGenerationApi: config.get('imageGenerationApi', 'none'),
@@ -648,7 +648,7 @@ export class KanbanViewProvider implements vscode.WebviewViewProvider {
   }
 
   private async testApiConnection() {
-    const config = vscode.workspace.getConfiguration('claudine');
+    const config = vscode.workspace.getConfiguration('van-claude');
     const api = config.get<string>('imageGenerationApi', 'none');
     const apiKey = await this._secrets?.get('imageGenerationApiKey') ?? '';
 

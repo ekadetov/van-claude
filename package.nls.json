@@ -42,15 +42,15 @@
   "config.showTaskLatest.description": "Show the latest message on task cards",
   "config.showTaskGitBranch.description": "Show the git branch on task cards",
   "walkthrough.gettingStarted.title": "Get Started with Claudine",
-  "walkthrough.gettingStarted.description": "Learn how to use the Claudine kanban board to manage your Claude Code conversations.",
+  "walkthrough.gettingStarted.description": "Learn how to use the Van Claude kanban board to manage your Claude Code conversations.",
   "walkthrough.installClaude.title": "Install Claude Code",
   "walkthrough.installClaude.description": "Claudine requires the Claude Code extension to discover conversations.\n\n[Open Extensions](command:workbench.extensions.search?%22anthropic.claude-code%22)",
   "walkthrough.findBoard.title": "Open the Board",
-  "walkthrough.findBoard.description": "Open the Claudine kanban board to see your conversations at a glance.\n\n[Open Claudine Board](command:claudine.openKanban)",
+  "walkthrough.findBoard.description": "Open the Van Claude kanban board to see your conversations at a glance.\n\n[Open Van Claude Board](command:van-claude.openKanban)",
   "walkthrough.startConversation.title": "Start a Conversation",
-  "walkthrough.startConversation.description": "Create your first Claude Code conversation. It will appear on the board automatically.\n\n[New Conversation](command:claudine.newConversation)",
+  "walkthrough.startConversation.description": "Create your first Claude Code conversation. It will appear on the board automatically.\n\n[New Conversation](command:van-claude.newConversation)",
   "walkthrough.keyFeatures.title": "Explore Key Features",
-  "walkthrough.keyFeatures.description": "Search, filter, drag-and-drop, and keyboard shortcuts to manage your board.\n\n[Search Conversations](command:claudine.searchConversations)",
+  "walkthrough.keyFeatures.description": "Search, filter, drag-and-drop, and keyboard shortcuts to manage your board.\n\n[Search Conversations](command:van-claude.searchConversations)",
   "walkthrough.agentIntegration.title": "Set Up Agent Integration",
-  "walkthrough.agentIntegration.description": "Let Claude Code agents control the board automatically.\n\n[Set Up Agent Integration](command:claudine.setupAgentIntegration)"
+  "walkthrough.agentIntegration.description": "Let Claude Code agents control the board automatically.\n\n[Set Up Agent Integration](command:van-claude.setupAgentIntegration)"
 }

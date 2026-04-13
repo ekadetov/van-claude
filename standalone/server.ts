@@ -244,7 +244,7 @@ export class ClaudineServer {
   <script>
     // Apply saved theme (or detect system preference) before first paint to avoid flash
     (function() {
-      var saved = localStorage.getItem('claudine-theme-pref');
+      var saved = localStorage.getItem('van-claude-theme-pref');
       var theme = 'dark';
       if (saved === 'light') theme = 'light';
       else if (saved === 'dark') theme = 'dark';

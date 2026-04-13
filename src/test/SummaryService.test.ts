@@ -83,7 +83,7 @@ function createMockPlatform(): IPlatformAdapter {
     setGlobalState: async () => {},
     getSecret: async () => undefined,
     setSecret: async () => {},
-    getGlobalStoragePath: () => '/tmp/claudine-test',
+    getGlobalStoragePath: () => '/tmp/van-claude-test',
     getWorkspaceFolders: () => null,
     getWorkspaceLocalConfig: <T>(_k: string, d: T) => d as T,
     setWorkspaceLocalConfig: async () => {},

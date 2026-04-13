@@ -26,19 +26,19 @@
 
 ## BUG4b — Board stays in vertical column order after moving back to panel
 - **Reported:** 2026-02-09
-- **Symptom:** After moving Claudine from sidebar back to bottom panel, columns remain stacked top-to-bottom instead of returning to left-to-right.
+- **Symptom:** After moving Van Claude from sidebar back to bottom panel, columns remain stacked top-to-bottom instead of returning to left-to-right.
 - **Root cause:** `KanbanViewProvider` keeps a single `_view` + `_authToken` and disposes previous listeners on every `resolveWebviewView()`. After switching views, the previously resolved panel webview can become visible with stale settings and an invalid token, so it does not receive fresh `updateSettings`/state messages.
 - [✔️] Fixed — provider now tracks panel/sidebar webviews independently, keeps per-view auth tokens/listeners, and broadcasts state/settings updates to all resolved views
 
 ## BUG4c — Manual drag/drop placement is not synced back to `viewLocation`
 - **Reported:** 2026-02-09
-- **Symptom:** When users move Claudine via VS Code drag-and-drop layout controls (instead of the toggle command), the board orientation can stay wrong because `claudine.viewLocation` keeps the old value and still drives rendering.
+- **Symptom:** When users move Van Claude via VS Code drag-and-drop layout controls (instead of the toggle command), the board orientation can stay wrong because `claudine.viewLocation` keeps the old value and still drives rendering.
 - **Root cause:** The webview layout used `settings.viewLocation` as a hard input, but there was no runtime reconciliation path to update the setting when actual placement changed externally.
 - [✔️] Fixed — board now infers effective placement from live geometry, debounces reconciliation, and writes `viewLocation` back via `updateSetting`
 
 ## BUG4d — Placement sync races and snaps board back after drag/drop
 - **Reported:** 2026-02-09
-- **Symptom:** Moving the Claudine view between panel/sidebar can snap back immediately because extension setting writes race VS Code’s own placement persistence.
+- **Symptom:** Moving the Van Claude view between panel/sidebar can snap back immediately because extension setting writes race VS Code’s own placement persistence.
 - **Root cause:** Placement was managed by two sources of truth (`claudine.viewLocation` and VS Code layout state), causing conflicting updates.
 - [✔️] Fixed — removed user-facing `viewLocation` setting/command, made VS Code the single placement owner, and switched board orientation to live geometry detection
 
@@ -133,13 +133,13 @@
 
 - **Reported:** 2026-03-02
 - **Symptom:** After running for a while, Claude Code editor tabs start rapidly stealing focus from each other, flipping back and forth between views.
-- **Root cause:** Same `_replacingStaleTab` race condition as BUG14. Each loop iteration opens a new tab → `onDidChangeTabs` fires → `scheduleFocusDetection` → `detectFocusedConversation` re-enters `replaceRestoredTab` → rapid tab switching. Additionally, the `onOpenConversation` callback does not call `suppressFocus()`, so focus-detection cascades have no debounce protection. CLAUDINE.AGENTS.md may also contribute by instructing agents to poll the board, triggering repeated state changes.
-- [✔️] Fixed — same fix as BUG14; additionally updated CLAUDINE.AGENTS.md with explicit warnings against polling/looping, explaining that Claudine handles status transitions automatically
+- **Root cause:** Same `_replacingStaleTab` race condition as BUG14. Each loop iteration opens a new tab → `onDidChangeTabs` fires → `scheduleFocusDetection` → `detectFocusedConversation` re-enters `replaceRestoredTab` → rapid tab switching. Additionally, the `onOpenConversation` callback does not call `suppressFocus()`, so focus-detection cascades have no debounce protection. VAN-CLAUDE.AGENTS.md may also contribute by instructing agents to poll the board, triggering repeated state changes.
+- [✔️] Fixed — same fix as BUG14; additionally updated VAN-CLAUDE.AGENTS.md with explicit warnings against polling/looping, explaining that Van Claude handles status transitions automatically
 
 ## BUG14c — Opening a new Claude Code conversation spawns infinite duplicate views
 
 - **Reported:** 2026-03-25
-- **Symptom:** Clicking a Claude Code button to open a new conversation causes Claudine to open many Claude Code conversations in an infinite loop, as if it keeps spawning them in parallel.
+- **Symptom:** Clicking a Claude Code button to open a new conversation causes Van Claude to open many Claude Code conversations in an infinite loop, as if it keeps spawning them in parallel.
 - **Root cause:** Three compounding issues in `TabManager`:
   1. The `replaceRestoredTab` mechanism (meant only for VS Code startup shell restoration) could trigger on ANY unmapped tab in a fresh session — including legitimately new tabs the user opens via Claude Code's own buttons. The `_tabToConversation.size === 0` condition was too broad.
   2. The `_onOpenConversation` callback in KanbanViewProvider did not call `suppressFocus()`, so the replacement tab immediately triggered another detection cascade.
@@ -191,7 +191,7 @@
 ## BUG20 — Windows: workspace path encoding fails to match Claude Code directories
 
 - **Reported:** 2026-03-11
-- **Symptom:** On Windows, Claudine cannot find any conversations. The extension logs "No project dir found for workspace" for every workspace folder.
+- **Symptom:** On Windows, Van Claude cannot find any conversations. The extension logs "No project dir found for workspace" for every workspace folder.
 - **Root cause:** `encodeWorkspacePath()` replaces `/` and `.` with `-`, but Windows paths use `\` as separators and `:` after drive letters (e.g. `C:\Users\foo\project`). Claude Code encodes these paths by replacing all separators, dots, and colons with `-`. Claudine's regex `/[/.]/g` missed `\` and `:`, so the encoded path didn't match the directory on disk.
 - [✔️] Fixed — changed regex from `/[/.]/g` to `/[/\\.:]/g` to also replace backslashes and colons
 
@@ -209,7 +209,7 @@
 - **Reported:** 2026-03-25
 - **Symptom:** Changing the Monitored Workspace setting in one VS Code window (sidebar or bottom panel) affects all other concurrently open windows. Each workspace should have its own independent setting.
 - **Root cause:** The `monitoredWorkspace` setting was stored in `vscode.ConfigurationTarget.Global`, making it a single global value shared across all VS Code windows and workspaces. Both `ClaudeCodeWatcher.getEffectiveWorkspaceFolders()` and `KanbanViewProvider.updateSettings()` read from this global config.
-- [✔️] Fixed — moved `monitoredWorkspace` from global VS Code config to a per-workspace file at `.claudine/workspace-settings.json` (already gitignored). Added `getWorkspaceLocalConfig`/`setWorkspaceLocalConfig` to the platform adapter interface. Each VS Code window now reads/writes its own workspace-local setting independently.
+- [✔️] Fixed — moved `monitoredWorkspace` from global VS Code config to a per-workspace file at `.van-claude/workspace-settings.json` (already gitignored). Added `getWorkspaceLocalConfig`/`setWorkspaceLocalConfig` to the platform adapter interface. Each VS Code window now reads/writes its own workspace-local setting independently.
 
 ## BUG7b — False positive "Rate limit hit" popup from non-rate-limit conversations
 - **Reported:** 2026-03-25
@@ -224,16 +224,16 @@
 ## BUG22 — 👀 focus indicator not updating when switching Claude Code tabs
 
 - **Reported:** 2026-03-25
-- **Symptom:** Clicking on / switching to a different Claude Code conversation tab in VS Code does not automatically update the 👀 focus indicator in the Claudine kanban board.
+- **Symptom:** Clicking on / switching to a different Claude Code conversation tab in VS Code does not automatically update the 👀 focus indicator in the Van Claude kanban board.
 - **Root cause:** Two issues in focus detection:
   1. `KanbanViewProvider` listens to `tabGroups.onDidChangeTabs` (fires on tab open/close/property change) but not `tabGroups.onDidChangeTabGroups` (fires when a tab group's `activeTab` changes — i.e., when the user clicks a different tab). The `onDidChangeTabs` event isn't guaranteed to fire for tab activation changes in all VS Code versions.
-  2. The `onDidChangeVisibility` handler calls `refresh()` but not `detectFocusedConversation()`, so focus state isn't re-synced when the Claudine sidebar becomes visible after being hidden.
+  2. The `onDidChangeVisibility` handler calls `refresh()` but not `detectFocusedConversation()`, so focus state isn't re-synced when the Van Claude sidebar becomes visible after being hidden.
 - [✔️] Fixed — added `tabGroups.onDidChangeTabGroups` event listener (fires when a group's `activeTab` changes); added `detectFocusedConversation()` call in `onDidChangeVisibility` handler to re-sync focus when sidebar becomes visible
 
 ## BUG23 — Codex tasks incorrectly placed in "To Do" column
 
 - **Reported:** 2026-03-25
-- **Symptom:** When Claudine detects Codex conversations, they appear in the "To Do" column even though they are already started and running.
+- **Symptom:** When Van Claude detects Codex conversations, they appear in the "To Do" column even though they are already started and running.
 - **Root cause:** `CodexSessionParser.detectStatus()` returns `'todo'` when only user messages are present (no agent response yet). Unlike Claude Code where a "to do" state is meaningful (e.g. draft ideas), Codex sessions are file-based — by the time we detect a JSONL file, the conversation has already been submitted and is running. The minimum state should be `'in-progress'`.
 - [✔️] Fixed — `detectStatus()` now returns `'in-progress'` as the default instead of `'todo'` for Codex sessions
 

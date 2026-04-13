@@ -1,7 +1,7 @@
 <!-- markdownlint-disable MD024 -->
 # Changelog
 
-All notable changes to the Claudine extension will be documented in this file.
+All notable changes to the Van Claude extension will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
@@ -9,7 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ### Added
 
-- Custom terminal configuration: `claudine.customTerminals` config property can be used to specify a custom terminal emulator and arguments for use in Standalone mode.
+- Custom terminal configuration: `van-claude.customTerminals` config property can be used to specify a custom terminal emulator and arguments for use in Standalone mode.
 
 ### Fixed
 
@@ -28,7 +28,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 - `getEffectiveWorkspaceFolders()` helper in ClaudeCodeWatcher centralizing workspace resolution for `getProjectDirsToScan()` and `isFromCurrentWorkspace()`
 - `browseWorkspaceFolder` / `folderSelected` message pair for native folder picker flow between webview and extension host
 - `getWorkspacePaths()` optional method on `IConversationProvider` for exposing detected workspace paths to the UI
-- `claudine.monitoredWorkspace` configuration property in `package.json`
+- `van-claude.monitoredWorkspace` configuration property in `package.json`
 - Cross-platform CI — GitHub Actions now runs build, lint, type check, and tests on macOS, Windows, and Linux
 
 ### Fixed
@@ -65,7 +65,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ### Added
 
-- Agent integration status bar button — shows in VS Code when `CLAUDINE.AGENTS.md` is missing or not referenced; auto-hides once configured
+- Agent integration status bar button — shows in VS Code when `VAN-CLAUDE.AGENTS.md` is missing or not referenced; auto-hides once configured
 - Multiline quick idea input — the "Quick idea" field auto-grows as you type; Enter to submit, Shift+Enter for new lines
 - Newsletter subscription backend (`subscribe.php`) with email validation, honeypot spam guard, and SQLite persistence
 - Website "Stay in the Loop" newsletter section with email signup form
@@ -74,7 +74,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 - Redesigned About window with gradient branding, grid background, and clickable links (website, GitHub, Marketplace, Sponsor)
 - Cleaner task cards — removed redundant "Respond" button; prompt input appears only on hover/focus
-- Standalone settings persistence — UI changes (summarization, display options, image API) now save to `~/.claudine/config.json`
+- Standalone settings persistence — UI changes (summarization, display options, image API) now save to `~/.van-claude/config.json`
 
 ### Fixed
 
@@ -86,7 +86,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ### Added
 
-- Standalone mode: run Claudine without VS Code (`npm run standalone`)
+- Standalone mode: run Van Claude without VS Code (`npm run standalone`)
 - Multi-project UI with progressive loading, project picker, and per-project incremental delivery
 - Desktop notifications (standalone) for conversations that need input
 - Theme toggle (standalone): auto/dark/light
@@ -112,7 +112,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 ### Fixed
 
 - Drag-and-drop stays accurate when the board is zoomed in/out (cursor alignment and drop zones)
-- Moving the Claudine view between docks no longer leaves the board in the wrong column orientation
+- Moving the Van Claude view between docks no longer leaves the board in the wrong column orientation
 - Placement changes no longer race and snap back after drag-and-drop view moves
 - Reduced false "needs input" detection while the agent is actively working; tightened question detection edge cases
 - Sidebar toolbar icons rendering as broken rectangles in webview iframe (replaced CSS font icons with inline SVGs)
@@ -133,7 +133,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 ### Added
 
 - Scrollable sidebar toolbar — scrolls vertically when panel height is too small to show all buttons
-- Panel title bar actions — toolbar buttons can appear in the VS Code panel tab header, controlled by `claudine.toolbarLocation` setting (`sidebar`, `titlebar`, or `both`)
+- Panel title bar actions — toolbar buttons can appear in the VS Code panel tab header, controlled by `van-claude.toolbarLocation` setting (`sidebar`, `titlebar`, or `both`)
 - New commands: `toggleSearch`, `toggleFilter`, `toggleCompactView`, `toggleExpandAll`, `toggleArchive` forwarded from title bar to webview
 - View/title menu contributions with codicon icons
 - Zoom controls (50%–150%) via sidebar buttons and keyboard shortcuts (`Ctrl+=`/`Ctrl+-`/`Ctrl+0`)
@@ -174,7 +174,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ### Added
 
-- `claudine.showDiagnostics` command with OutputChannel for troubleshooting
+- `van-claude.showDiagnostics` command with OutputChannel for troubleshooting
 - Incremental byte-offset JSONL parsing with cache in ConversationParser
 - CONTRIBUTING.md, SECURITY.md, issue templates, PR template
 

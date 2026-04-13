@@ -1,4 +1,4 @@
-# Claudine VSCode Extension — Expert Audit
+# Van Claude VSCode Extension — Expert Audit
 
 ## Executive Summary
 
@@ -13,7 +13,7 @@ Claudine is a well-architected v0.1.0 extension with strong fundamentals (strict
 | Field | Impact | Notes |
 |-------|--------|-------|
 | `icon` (PNG, 128x128+) | **Blocker** — VSCE will reject | SVG referenced but marketplace requires PNG. The `"icon"` field is missing entirely from package.json |
-| `repository` | Marketplace page has no source link | `{ "type": "git", "url": "https://github.com/salam/claudine" }` |
+| `repository` | Marketplace page has no source link | `{ "type": "git", "url": "https://github.com/ekadetov/van-claude" }` |
 | `homepage` | No link to claudine.pro | Referenced in README but not in manifest |
 | `bugs` | No issue tracker link | |
 | `license` | Marketplace shows "unknown" | README says MIT but no `"license": "MIT"` in package.json |
@@ -39,7 +39,7 @@ Claudine is a well-architected v0.1.0 extension with strong fundamentals (strict
 
 ### No walkthrough or welcome experience
 
-VSCode has a built-in Walkthroughs API (`contributes.walkthroughs`) — Claudine has none. A new user installs the extension and:
+VSCode has a built-in Walkthroughs API (`contributes.walkthroughs`) — Van Claude has none. A new user installs the extension and:
 
 1. **No notification** that the extension activated
 2. **No guidance** on where to find the panel (it's in the bottom panel area, not sidebar — many users won't find it)
@@ -49,7 +49,7 @@ VSCode has a built-in Walkthroughs API (`contributes.walkthroughs`) — Claudine
 
 ### Recommended walkthrough steps
 - Step 1: "Install Claude Code" (check dependency)
-- Step 2: "Find Claudine in the panel area" (open command)
+- Step 2: "Find Van Claude in the panel area" (open command)
 - Step 3: "Start a Claude Code conversation" (link to docs)
 - Step 4: "Manage your board" (drag-and-drop guide)
 - Step 5: "Configure AI features" (settings link)
@@ -165,7 +165,7 @@ let claudeCodeWatcher: ClaudeCodeWatcher;
 | Issue | Risk |
 |-------|------|
 | JSONL parsed without schema validation | Malformed/malicious JSONL could cause unexpected behavior |
-| File paths constructed from user config without sanitization | Path traversal risk from `claudine.claudeCodePath` |
+| File paths constructed from user config without sanitization | Path traversal risk from `van-claude.claudeCodePath` |
 | SVG icon generated with user-controlled data in `ImageGenerator` | SVG injection possible (though mitigated by `encodeURIComponent`) |
 | Console.log contains conversation titles and IDs | Information leak in DevTools |
 
@@ -264,7 +264,7 @@ The webview is the primary UI surface, and it lacks fundamental accessibility su
 - Other extensions can't interact with Claudine
 - No `vscode.extensions.getExtension('claudine.claudine').exports` API
 - No custom events for conversation state changes
-- No commands that accept arguments (e.g., `claudine.openConversation` with conversation ID)
+- No commands that accept arguments (e.g., `van-claude.openConversation` with conversation ID)
 
 ### No plugin/hook system
 - Status detection rules are hardcoded — users can't add custom patterns
@@ -300,7 +300,7 @@ The webview is the primary UI surface, and it lacks fundamental accessibility su
 - ~~API key stored in VSCode settings~~ — **RESOLVED**, already uses `SecretStorage`
 - No validation feedback when API key is invalid
 - No "Test Connection" button for image generation APIs
-- `claudine.claudeCodePath` has no folder picker — user must type path manually
+- `van-claude.claudeCodePath` has no folder picker — user must type path manually
 
 ### Panel vs Sidebar
 - Extension registers in `panel` (bottom) — many users expect extensions in the sidebar (activity bar)

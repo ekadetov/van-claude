@@ -42,15 +42,15 @@
   "config.showTaskLatest.description": "Afficher le dernier message sur les cartes de tâche",
   "config.showTaskGitBranch.description": "Afficher la branche git sur les cartes de tâche",
   "walkthrough.gettingStarted.title": "Premiers pas avec Claudine",
-  "walkthrough.gettingStarted.description": "Découvrez comment utiliser le tableau Kanban Claudine pour gérer vos conversations Claude Code.",
+  "walkthrough.gettingStarted.description": "Découvrez comment utiliser le tableau Kanban Van Claude pour gérer vos conversations Claude Code.",
   "walkthrough.installClaude.title": "Installer Claude Code",
   "walkthrough.installClaude.description": "Claudine nécessite l'extension Claude Code pour détecter les conversations.\n\n[Ouvrir les extensions](command:workbench.extensions.search?%22anthropic.claude-code%22)",
   "walkthrough.findBoard.title": "Ouvrir le tableau",
-  "walkthrough.findBoard.description": "Ouvrez le tableau Kanban Claudine pour voir vos conversations en un coup d'œil.\n\n[Ouvrir le tableau Claudine](command:claudine.openKanban)",
+  "walkthrough.findBoard.description": "Ouvrez le tableau Kanban Van Claude pour voir vos conversations en un coup d'œil.\n\n[Ouvrir le tableau Claudine](command:van-claude.openKanban)",
   "walkthrough.startConversation.title": "Démarrer une conversation",
-  "walkthrough.startConversation.description": "Créez votre première conversation Claude Code. Elle apparaîtra automatiquement sur le tableau.\n\n[Nouvelle conversation](command:claudine.newConversation)",
+  "walkthrough.startConversation.description": "Créez votre première conversation Claude Code. Elle apparaîtra automatiquement sur le tableau.\n\n[Nouvelle conversation](command:van-claude.newConversation)",
   "walkthrough.keyFeatures.title": "Explorer les fonctionnalités clés",
-  "walkthrough.keyFeatures.description": "Recherche, filtre, glisser-déposer et raccourcis clavier pour gérer votre tableau.\n\n[Rechercher des conversations](command:claudine.searchConversations)",
+  "walkthrough.keyFeatures.description": "Recherche, filtre, glisser-déposer et raccourcis clavier pour gérer votre tableau.\n\n[Rechercher des conversations](command:van-claude.searchConversations)",
   "walkthrough.agentIntegration.title": "Configurer l'intégration des agents",
-  "walkthrough.agentIntegration.description": "Laissez les agents Claude Code contrôler automatiquement le tableau.\n\n[Configurer l'intégration des agents](command:claudine.setupAgentIntegration)"
+  "walkthrough.agentIntegration.description": "Laissez les agents Claude Code contrôler automatiquement le tableau.\n\n[Configurer l'intégration des agents](command:van-claude.setupAgentIntegration)"
 }

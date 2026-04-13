@@ -1,10 +1,10 @@
-# Claudine Kanban Board - Agent Integration
+# Van Claude Kanban Board - Agent Integration
 
-This project uses the Claudine VS Code extension to manage tasks as a kanban board.
+This project uses the Van Claude VS Code extension to manage tasks as a kanban board.
 Claude Code agents can read the board state and move tasks between columns.
 
 > **Important — do NOT poll, loop, or repeatedly check the board.**
-> Claudine automatically detects conversation status from JSONL output and
+> Van Claude automatically detects conversation status from JSONL output and
 > manages transitions (in-progress → needs-input → done) on its own.
 > You only need to send a command when you want to **override** the
 > automatic status (e.g. move a task to a different column than Claudine
@@ -15,10 +15,10 @@ Claude Code agents can read the board state and move tasks between columns.
 
 ## Reading the board
 
-The current board state is at `.claudine/state.json`. Read it to find your task:
+The current board state is at `.van-claude/state.json`. Read it to find your task:
 
 ```bash
-cat .claudine/state.json | python3 -c "
+cat .van-claude/state.json | python3 -c "
 import json, sys
 data = json.load(sys.stdin)
 for c in data.get('conversations', []):
@@ -34,7 +34,7 @@ Valid categories: `user-story`, `bug`, `feature`, `improvement`, `task`
 
 ## Writing commands
 
-Append a JSON object (one per line) to `.claudine/commands.jsonl`. The extension watches this file and processes commands within seconds.
+Append a JSON object (one per line) to `.van-claude/commands.jsonl`. The extension watches this file and processes commands within seconds.
 
 The `task` field accepts either:
 - The full conversation ID (UUID from `state.json`)
@@ -47,24 +47,24 @@ The `timestamp` must be a recent ISO 8601 datetime. Commands older than 5 minute
 ### Move a task
 
 ```bash
-echo '{"id":"cmd-'$(date +%s)'","command":"move","task":"<id or title>","status":"done","timestamp":"'$(date -u +%Y-%m-%dT%H:%M:%S.000Z)'"}' >> .claudine/commands.jsonl
+echo '{"id":"cmd-'$(date +%s)'","command":"move","task":"<id or title>","status":"done","timestamp":"'$(date -u +%Y-%m-%dT%H:%M:%S.000Z)'"}' >> .van-claude/commands.jsonl
 ```
 
 ### Update a task's title or description
 
 ```bash
-echo '{"id":"cmd-'$(date +%s)'","command":"update","task":"<id or title>","title":"New title","description":"New description","timestamp":"'$(date -u +%Y-%m-%dT%H:%M:%S.000Z)'"}' >> .claudine/commands.jsonl
+echo '{"id":"cmd-'$(date +%s)'","command":"update","task":"<id or title>","title":"New title","description":"New description","timestamp":"'$(date -u +%Y-%m-%dT%H:%M:%S.000Z)'"}' >> .van-claude/commands.jsonl
 ```
 
 ### Set a task's category
 
 ```bash
-echo '{"id":"cmd-'$(date +%s)'","command":"set-category","task":"<id or title>","category":"bug","timestamp":"'$(date -u +%Y-%m-%dT%H:%M:%S.000Z)'"}' >> .claudine/commands.jsonl
+echo '{"id":"cmd-'$(date +%s)'","command":"set-category","task":"<id or title>","category":"bug","timestamp":"'$(date -u +%Y-%m-%dT%H:%M:%S.000Z)'"}' >> .van-claude/commands.jsonl
 ```
 
 ## Verifying results
 
-After writing a command, results appear in `.claudine/command-results.json`:
+After writing a command, results appear in `.van-claude/command-results.json`:
 
 ```json
 {
@@ -74,4 +74,4 @@ After writing a command, results appear in `.claudine/command-results.json`:
 }
 ```
 
-You can also re-read `.claudine/state.json` to confirm the task moved.
+You can also re-read `.van-claude/state.json` to confirm the task moved.

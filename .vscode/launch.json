@@ -30,7 +30,7 @@
       "name": "Run Standalone",
       "type": "node",
       "request": "launch",
-      "program": "${workspaceFolder}/out-standalone/claudine.js",
+      "program": "${workspaceFolder}/out-standalone/van-claude.js",
       "args": ["standalone", "--no-open"],
       "preLaunchTask": "Build Standalone + Webview",
       "sourceMaps": true,

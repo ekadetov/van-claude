@@ -36,11 +36,11 @@ export class CommandProcessor {
     const workspaceFolders = this._platform.getWorkspaceFolders();
     if (!workspaceFolders || workspaceFolders.length === 0) { return; }
 
-    const claudinePath = path.join(workspaceFolders[0], '.claudine');
-    this._commandsPath = path.join(claudinePath, 'commands.jsonl');
-    this._resultsPath = path.join(claudinePath, 'command-results.json');
+    const vanClaudePath = path.join(workspaceFolders[0], '.van-claude');
+    this._commandsPath = path.join(vanClaudePath, 'commands.jsonl');
+    this._resultsPath = path.join(vanClaudePath, 'command-results.json');
 
-    this._watcherDisposable = this._platform.watchFiles(claudinePath, 'commands.jsonl', {
+    this._watcherDisposable = this._platform.watchFiles(vanClaudePath, 'commands.jsonl', {
       onCreate: () => this.processCommandFile(),
       onChange: () => this.processCommandFile()
     });

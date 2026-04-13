@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://claudine.pro/logo.png" width="128" height="128" alt="Claudine logo">
+  <img src="https://github.com/ekadetov/van-claude/logo.png" width="128" height="128" alt="Claudine logo">
 </p>
 
 <h1 align="center">Claudine</h1>
@@ -11,11 +11,11 @@
 <p align="center">
   <a href="https://marketplace.visualstudio.com/items?itemName=claudine.claudine"><img src="https://img.shields.io/visual-studio-marketplace/v/claudine.claudine?label=VS%20Code%20Marketplace" alt="VS Code Marketplace"></a>
   <a href="https://marketplace.visualstudio.com/items?itemName=claudine.claudine"><img src="https://img.shields.io/visual-studio-marketplace/i/claudine.claudine" alt="Installs"></a>
-  <a href="https://github.com/salam/claudine/blob/main/LICENSE"><img src="https://img.shields.io/github/license/salam/claudine" alt="License"></a>
+  <a href="https://github.com/ekadetov/van-claude/blob/main/LICENSE"><img src="https://img.shields.io/github/license/salam/claudine" alt="License"></a>
 </p>
 
 <p align="center">
-  <a href="https://claudine.pro">Website</a> &bull;
+  <a href="https://github.com/ekadetov/van-claude">Website</a> &bull;
   <a href="#installation">Installation</a> &bull;
   <a href="#features">Features</a> &bull;
   <a href="#configuration">Configuration</a>
@@ -25,7 +25,7 @@
 
 Claudine is a Visual Studio Code extension that gives you a kanban-style overview of all your [Claude Code](https://docs.anthropic.com/en/docs/claude-code) conversations. It auto-detects status and category from your session files and renders an interactive board directly in VS Code.
 
-![Claudine kanban board screenshot](https://claudine.pro/_astro/screenshot.B1SLdmVt.png)
+![Van Claude kanban board screenshot](https://github.com/ekadetov/van-claude/_astro/screenshot.B1SLdmVt.png)
 
 ## Installation
 
@@ -51,7 +51,7 @@ Claudine is a Visual Studio Code extension that gives you a kanban-style overvie
 - **Compact view** — Toggle between full and compact card layouts
 - **Panel or sidebar** — Place the board in the bottom panel or the activity bar sidebar
 - **Export / Import** — Save your board as CSV, JSON, or Trello-compatible format
-- **Agent integration** — Claude Code agents can move tasks on the board via `CLAUDINE.AGENTS.md`
+- **Agent integration** — Claude Code agents can move tasks on the board via `VAN-CLAUDE.AGENTS.md`
 
 ### AI Features (optional)
 
@@ -60,7 +60,7 @@ Claudine is a Visual Studio Code extension that gives you a kanban-style overvie
 
 ## Usage
 
-After installation, Claudine appears as a panel tab (alongside Terminal, Problems, etc.) labeled **Claudine**.
+After installation, Van Claude appears as a panel tab (alongside Terminal, Problems, etc.) labeled **Claudine**.
 
 | Icon | Action |
 | ---- | ------ |
@@ -79,9 +79,9 @@ Open VS Code Settings (`Ctrl+,` / `Cmd+,`) and search for **Claudine**.
 
 | Setting | Default | Description |
 | ------- | ------- | ----------- |
-| `claudine.claudeCodePath` | `~/.claude` | Path to the Claude Code data directory |
-| `claudine.imageGenerationApi` | `none` | API for task icons: `openai`, `stability`, or `none` |
-| `claudine.enableSummarization` | `false` | Generate AI summaries for card titles and descriptions |
+| `van-claude.claudeCodePath` | `~/.claude` | Path to the Claude Code data directory |
+| `van-claude.imageGenerationApi` | `none` | API for task icons: `openai`, `stability`, or `none` |
+| `van-claude.enableSummarization` | `false` | Generate AI summaries for card titles and descriptions |
 
 API keys are stored securely via VS Code's Secret Storage and configured through the in-app settings panel.
 
@@ -91,20 +91,20 @@ Open the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`) and type "Claudine":
 
 | Command | Keybinding | Description |
 | ------- | ---------- | ----------- |
-| Open Kanban Board | `Cmd+Shift+K` | Focus the Claudine board |
+| Open Kanban Board | `Cmd+Shift+K` | Focus the Van Claude board |
 | Refresh Conversations | `Cmd+Shift+R` | Re-scan and update the board |
 | Search Conversations... | `Cmd+Shift+F` | Full-text search |
 | Start New Conversation... | `Cmd+Shift+N` | Start a new Claude session |
 | Show Conversations Needing Input | `Cmd+Shift+I` | Filter for conversations waiting on you |
 | Focus Active Claude Tab | `Cmd+Shift+C` | Switch to the active Claude Code editor |
 | Export Board... | | Save as CSV, JSON, or Trello format |
-| Import Board... | | Load from a Claudine JSON export |
+| Import Board... | | Load from a Van Claude JSON export |
 
 Keybindings shown are macOS defaults. On Windows/Linux, replace `Cmd` with `Ctrl`.
 
 ## Contributing
 
-Contributions are welcome! See the [GitHub repository](https://github.com/salam/claudine) for details.
+Contributions are welcome! See the [GitHub repository](https://github.com/ekadetov/van-claude) for details.
 
 ## Credits
 
@@ -113,5 +113,5 @@ Developed by [@salam](https://github.com/salam)
 ---
 
 <p align="center">
-  <a href="https://claudine.pro">claudine.pro</a>
+  <a href="https://github.com/ekadetov/van-claude">claudine.pro</a>
 </p>

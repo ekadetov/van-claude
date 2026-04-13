@@ -13,7 +13,7 @@ Thanks for your interest in contributing to Claudine! This guide will help you g
 ### Getting Started
 
 ```bash
-git clone https://github.com/salam/claudine.git
+git clone https://github.com/ekadetov/van-claude.git
 cd claudine
 npm install
 cd webview && npm install && cd ..
@@ -33,7 +33,7 @@ cd webview && npm run build && cd ..
 
 1. Open the project in VS Code
 2. Press `F5` to launch the **Extension Development Host**
-3. The Claudine panel will appear in the bottom panel area
+3. The Van Claude panel will appear in the bottom panel area
 
 The Extension Development Host automatically excludes the extension's own workspace so development conversations don't appear on the board.
 
@@ -106,17 +106,17 @@ claudine/
 
 ## Reporting Bugs
 
-Please use the [GitHub Issues](https://github.com/salam/claudine/issues) page with the **Bug Report** template. Include:
+Please use the [GitHub Issues](https://github.com/ekadetov/van-claude/issues) page with the **Bug Report** template. Include:
 
 - VS Code version
-- Claudine version
+- Van Claude version
 - Claude Code extension version
 - Steps to reproduce
 - Expected vs actual behavior
 
 ## Feature Requests
 
-Use the [GitHub Issues](https://github.com/salam/claudine/issues) page with the **Feature Request** template.
+Use the [GitHub Issues](https://github.com/ekadetov/van-claude/issues) page with the **Feature Request** template.
 
 ## License
 

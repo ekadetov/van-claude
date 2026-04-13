@@ -69,11 +69,11 @@ export class StorageService {
     }
 
     const workspaceRoot = workspaceFolders[0];
-    const claudinePath = path.join(workspaceRoot, '.claudine');
-    const statePath = path.join(claudinePath, 'state.json');
+    const vanClaudePath = path.join(workspaceRoot, '.van-claude');
+    const statePath = path.join(vanClaudePath, 'state.json');
 
     try {
-      await this._platform.ensureDirectory(claudinePath);
+      await this._platform.ensureDirectory(vanClaudePath);
     } catch {
       // Directory might already exist
     }
@@ -86,7 +86,7 @@ export class StorageService {
     const workspaceFolders = this._platform.getWorkspaceFolders();
 
     if (workspaceFolders && workspaceFolders.length > 0) {
-      const statePath = path.join(workspaceFolders[0], '.claudine', 'state.json');
+      const statePath = path.join(workspaceFolders[0], '.van-claude', 'state.json');
 
       try {
         const content = await this._platform.readFile(statePath);
@@ -107,8 +107,8 @@ export class StorageService {
     const workspaceFolders = this._platform.getWorkspaceFolders();
     if (!workspaceFolders || workspaceFolders.length === 0) { return undefined; }
 
-    const claudinePath = path.join(workspaceFolders[0], '.claudine');
-    const iconsPath = path.join(claudinePath, 'icons');
+    const vanClaudePath = path.join(workspaceFolders[0], '.van-claude');
+    const iconsPath = path.join(vanClaudePath, 'icons');
     const iconPath = path.join(iconsPath, `${conversationId}.png`);
 
     try {
@@ -127,11 +127,11 @@ export class StorageService {
     const workspaceFolders = this._platform.getWorkspaceFolders();
     if (!workspaceFolders || workspaceFolders.length === 0) { return; }
 
-    const claudinePath = path.join(workspaceFolders[0], '.claudine');
-    const draftsPath = path.join(claudinePath, 'drafts.json');
+    const vanClaudePath = path.join(workspaceFolders[0], '.van-claude');
+    const draftsPath = path.join(vanClaudePath, 'drafts.json');
 
     try {
-      await this._platform.ensureDirectory(claudinePath);
+      await this._platform.ensureDirectory(vanClaudePath);
     } catch {
       // Directory might already exist
     }
@@ -143,7 +143,7 @@ export class StorageService {
     const workspaceFolders = this._platform.getWorkspaceFolders();
     if (!workspaceFolders || workspaceFolders.length === 0) { return []; }
 
-    const draftsPath = path.join(workspaceFolders[0], '.claudine', 'drafts.json');
+    const draftsPath = path.join(workspaceFolders[0], '.van-claude', 'drafts.json');
 
     try {
       const content = await this._platform.readFile(draftsPath);
@@ -159,7 +159,7 @@ export class StorageService {
 
     return path.join(
       workspaceFolders[0],
-      '.claudine',
+      '.van-claude',
       'icons',
       `${conversationId}.png`
     );

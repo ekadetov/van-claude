@@ -711,7 +711,7 @@ export class ClaudeCodeWatcher implements IConversationProvider {
     if (!workspaceFolders) return;
 
     for (const folder of workspaceFolders) {
-      const statePath = path.join(folder, '.claudine', 'state.json');
+      const statePath = path.join(folder, '.van-claude', 'state.json');
 
       try {
         if (!fs.existsSync(statePath)) continue;
@@ -739,7 +739,7 @@ export class ClaudeCodeWatcher implements IConversationProvider {
           }
         }
       } catch {
-        // .claudine state doesn't exist yet
+        // .van-claude state doesn't exist yet
       }
     }
   }

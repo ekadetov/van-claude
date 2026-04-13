@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED: Use superpowers:subagent-driven-development (if subagents available) or superpowers:executing-plans to implement this plan. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Let users see and control which workspace path(s) Claudine monitors for conversations, via a new section in the Settings panel.
+**Goal:** Let users see and control which workspace path(s) Van Claude monitors for conversations, via a new section in the Settings panel.
 
 **Architecture:** Add a `MonitoredWorkspace` discriminated union type to settings. The webview Settings panel renders the mode selector and path list. The extension host handles folder browsing via native dialog and passes the configured paths to `ClaudeCodeWatcher.getProjectDirsToScan()` to override the default VSCode workspace detection.
 
@@ -19,7 +19,7 @@
 | `src/providers/KanbanViewProvider.ts` | Modify | Handle `browseWorkspaceFolder` message, persist setting, trigger rescan |
 | `webview/src/stores/conversations.ts` | Modify | Update default settings shape |
 | `webview/src/components/SettingsPanel.svelte` | Modify | Add monitored workspace UI section |
-| `package.json` | Modify | Add `claudine.monitoredWorkspace` config property |
+| `package.json` | Modify | Add `van-claude.monitoredWorkspace` config property |
 | `src/test/MonitoredWorkspace.test.ts` | Create | Tests for workspace path resolution logic |
 
 ---
@@ -60,10 +60,10 @@ Add to the union:
 
 - [ ] **Step 4: Add config property to `package.json`**
 
-After the `claudine.showTaskGitBranch` entry (line ~282), add:
+After the `van-claude.showTaskGitBranch` entry (line ~282), add:
 
 ```json
-"claudine.monitoredWorkspace": {
+"van-claude.monitoredWorkspace": {
   "type": "object",
   "default": { "mode": "auto" },
   "description": "Which workspace path(s) to monitor for conversations. Modes: auto (use VSCode workspace), single (one path), multi (multiple paths)."

@@ -14,7 +14,7 @@
 * **Fix: AI Summarization now works** — the summarization CLI call was silently failing because the prompt was piped via stdin (unreliable); it is now passed as a positional argument to `claude -p`
 * **Fix: Summarization toggle OFF reverts to originals** — toggling summarization off now triggers a refresh so conversations re-render with their original titles
 * **Fix: Spawn timeout properly enforced** — replaced invalid `spawn({ timeout })` with `AbortController` + `signal` for reliable process timeout
-* **Claude Code worktrees now appear on the board** — Claudine can now scan worktree sessions created under `.claude/worktrees/*` for each monitored workspace
+* **Claude Code worktrees now appear on the board** — Van Claude can now scan worktree sessions created under `.claude/worktrees/*` for each monitored workspace
 * **Worktree label on cards** — conversations from Claude worktrees now show a small `wt` badge with the worktree name so you can tell them apart at a glance
 
 ## Version 1.2.12 (Mar 25 2026, 23:27)
@@ -25,7 +25,7 @@
 
 ## Version 1.2.11 (Mar 25 2026, 22:55)
 
-* **Fix: Monitored Workspace shared across windows** — the workspace path setting is now stored per-workspace in `.claudine/workspace-settings.json` (gitignored) instead of globally, so each VS Code window tracks its own monitored path independently
+* **Fix: Monitored Workspace shared across windows** — the workspace path setting is now stored per-workspace in `.van-claude/workspace-settings.json` (gitignored) instead of globally, so each VS Code window tracks its own monitored path independently
 
 ## Version 1.2.10 (Mar 11 2026, 15:02)
 
@@ -33,7 +33,7 @@
 
 ## Version 1.2.9 (Mar 11 2026, 14:55)
 
-* **Windows compatibility** — fixed workspace path encoding so Claudine can find conversations on Windows (backslashes and drive letter colons are now handled correctly)
+* **Windows compatibility** — fixed workspace path encoding so Van Claude can find conversations on Windows (backslashes and drive letter colons are now handled correctly)
 * **Cross-platform CI** — GitHub Actions now runs build, lint, type check, and tests on macOS, Windows, and Linux
 
 ## Version 1.2.8 (Mar 7 2026, 00:06)
@@ -68,7 +68,7 @@
 
 ## Version 1.2.2 (Feb 24 2026, 13:00)
 
-* **OpenAI Codex support** — Claudine now auto-detects Codex sessions in `~/.codex/sessions/` and displays them alongside Claude Code conversations on the same board
+* **OpenAI Codex support** — Van Claude now auto-detects Codex sessions in `~/.codex/sessions/` and displays them alongside Claude Code conversations on the same board
 * **Multi-provider architecture** — new `CompositeConversationProvider` wraps multiple providers behind a single interface; providers don't clobber each other's data
 * **Codex session parsing** — parses Codex JSONL format (standard and legacy), detects status from event types (completed, in-progress, error, aborted, rate-limited)
 * **New setting: `codexPath`** — override the Codex data directory (defaults to `~/.codex`)
@@ -89,10 +89,10 @@
 
 ## Version 1.1.2 (Feb 12 2026, 16:08)
 
-* **Agent integration status bar button** — a right-aligned button in the VS Code status bar shows when `CLAUDINE.AGENTS.md` is missing or not referenced in `AGENTS.md` / `CLAUDE.md`; click to scaffold the file or get a reminder
+* **Agent integration status bar button** — a right-aligned button in the VS Code status bar shows when `VAN-CLAUDE.AGENTS.md` is missing or not referenced in `AGENTS.md` / `CLAUDE.md`; click to scaffold the file or get a reminder
 * **Auto-updating status bar** — the button reacts to file changes and hides itself once everything is wired up
 * **Version number in About dialog** — the About popup now displays the current extension version
-* **Standalone settings persistence** — settings changed via the UI are now saved to `~/.claudine/config.json`
+* **Standalone settings persistence** — settings changed via the UI are now saved to `~/.van-claude/config.json`
 * **About dialog redesign** — gradient branding, grid background, purple/blue color scheme, clickable links to website/GitHub/Marketplace/Sponsors
 
 ## Version 1.1.1 (Feb 11 2026, 17:38)
@@ -115,7 +115,7 @@
 
 ## Version 1.0.6 (Feb 8 2026, 22:30)
 
-* **Standalone mode** — run Claudine without VS Code: `claudine standalone` starts an HTTP + WebSocket server at `http://127.0.0.1:5147`
+* **Standalone mode** — run Van Claude without VS Code: `claudine standalone` starts an HTTP + WebSocket server at `http://127.0.0.1:5147`
 * **Multi-project view** — in standalone mode, conversations are grouped by project with collapsible, resizable panes
 * **Progressive project loading** — projects discovered instantly, conversations load incrementally with a progress bar
 * **Auto-exclude temp directories** — macOS/Windows/Linux temp and system paths automatically excluded from scanning
@@ -166,7 +166,7 @@
 * **Search filters** — in-webview search bar with fade/hide modes
 * **Import/export** — CSV, JSON, and Trello-compatible export; JSON import
 * **Extension API** — other extensions can query conversations and listen for changes
-* **Agent integration** — Claude agents can control the board via `.claudine/commands.jsonl`
+* **Agent integration** — Claude agents can control the board via `.van-claude/commands.jsonl`
 
 ## Version 1.0.0 (Feb 7 2026, 12:00)
 

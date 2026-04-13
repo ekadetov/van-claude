@@ -49,21 +49,21 @@ export class VsCodeAdapter implements IPlatformAdapter {
   // ── Configuration ────────────────────────────────────────────────
 
   getConfig<T>(key: string, defaultValue: T): T {
-    return vscode.workspace.getConfiguration('claudine').get<T>(key, defaultValue);
+    return vscode.workspace.getConfiguration('van-claude').get<T>(key, defaultValue);
   }
 
   async setConfig<T>(key: string, value: T): Promise<void> {
-    await vscode.workspace.getConfiguration('claudine').update(key, value, vscode.ConfigurationTarget.Global);
+    await vscode.workspace.getConfiguration('van-claude').update(key, value, vscode.ConfigurationTarget.Global);
   }
 
-  // ── Workspace-local configuration (.claudine/workspace-settings.json) ──
+  // ── Workspace-local configuration (.van-claude/workspace-settings.json) ──
 
   private _workspaceSettingsCache: Record<string, unknown> | null = null;
 
   private getWorkspaceSettingsPath(): string | null {
     const folders = vscode.workspace.workspaceFolders;
     if (!folders || folders.length === 0) { return null; }
-    return path.join(folders[0].uri.fsPath, '.claudine', 'workspace-settings.json');
+    return path.join(folders[0].uri.fsPath, '.van-claude', 'workspace-settings.json');
   }
 
   private loadWorkspaceSettings(): Record<string, unknown> {

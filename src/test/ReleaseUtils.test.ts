@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const releaseUtils = require('../../tools/release-utils.js');
-const { extractLatestChangelogVersion, findLatestClaudineVsix } = releaseUtils;
+const { extractLatestChangelogVersion, findLatestVanClaudeVsix } = releaseUtils;
 
 describe('release-utils', () => {
   it('extracts the latest version from the first changelog heading', () => {
@@ -28,19 +28,19 @@ describe('release-utils', () => {
 
   it('selects the highest semantic version vsix file', () => {
     const candidates = [
-      '/tmp/claudine-1.0.6.vsix',
-      '/tmp/claudine-1.12.0.vsix',
-      '/tmp/claudine-1.2.10.vsix',
+      '/tmp/van-claude-1.0.6.vsix',
+      '/tmp/van-claude-1.12.0.vsix',
+      '/tmp/van-claude-1.2.10.vsix',
       '/tmp/something-else.vsix',
-      '/tmp/claudine-0.9.0.vsix',
+      '/tmp/van-claude-0.9.0.vsix',
     ];
 
-    expect(findLatestClaudineVsix(candidates)).toBe('/tmp/claudine-1.12.0.vsix');
+    expect(findLatestVanClaudeVsix(candidates)).toBe('/tmp/van-claude-1.12.0.vsix');
   });
 
   it('throws when no matching claudine vsix file exists', () => {
-    expect(() => findLatestClaudineVsix(['/tmp/other-1.0.0.vsix'])).toThrow(
-      'No VSIX files found matching claudine-x.y.z.vsix'
+    expect(() => findLatestVanClaudeVsix(['/tmp/other-1.0.0.vsix'])).toThrow(
+      'No VSIX files found matching van-claude-x.y.z.vsix'
     );
   });
 });

@@ -123,7 +123,7 @@ export function importFromJson(content: string): Conversation[] | null {
 export async function promptExport(conversations: Conversation[]): Promise<void> {
   const format = await vscode.window.showQuickPick([
     { label: '$(file) CSV', description: 'Comma-separated values (spreadsheets)', format: 'csv' as const },
-    { label: '$(json) JSON', description: 'Claudine board format (re-importable)', format: 'json' as const },
+    { label: '$(json) JSON', description: 'Van Claude board format (re-importable)', format: 'json' as const },
     { label: '$(symbol-namespace) Trello JSON', description: 'Trello-compatible board export', format: 'trello' as const },
   ], {
     placeHolder: vscode.l10n.t('Select export format'),
@@ -139,17 +139,17 @@ export async function promptExport(conversations: Conversation[]): Promise<void>
   switch (format.format) {
     case 'csv':
       content = exportToCsv(conversations);
-      defaultName = `claudine-board.csv`;
+      defaultName = `van-claude-board.csv`;
       filters = { 'CSV': ['csv'] };
       break;
     case 'json':
       content = exportToJson(conversations, workspace);
-      defaultName = `claudine-board.json`;
+      defaultName = `van-claude-board.json`;
       filters = { 'JSON': ['json'] };
       break;
     case 'trello':
       content = exportToTrelloJson(conversations, `Claudine — ${workspace}`);
-      defaultName = `claudine-trello.json`;
+      defaultName = `van-claude-trello.json`;
       filters = { 'JSON': ['json'] };
       break;
   }
@@ -178,7 +178,7 @@ export async function promptImport(): Promise<Conversation[] | null> {
   const conversations = importFromJson(Buffer.from(content).toString('utf-8'));
 
   if (!conversations) {
-    vscode.window.showErrorMessage(vscode.l10n.t('Invalid Claudine board file.'));
+    vscode.window.showErrorMessage(vscode.l10n.t('Invalid Van Claude board file.'));
     return null;
   }
 

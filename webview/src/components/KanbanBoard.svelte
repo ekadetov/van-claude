@@ -261,7 +261,7 @@
       </div>
       <div class="empty-step">
         <span class="step-num">2</span>
-        <span>Start a conversation — Claudine will pick it up in real time</span>
+        <span>Start a conversation — Van Claude will pick it up in real time</span>
       </div>
       <div class="empty-step">
         <span class="step-num">3</span>

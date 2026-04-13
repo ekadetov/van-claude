@@ -1,21 +1,21 @@
 {
-  "name": "claudine",
-  "displayName": "Claudine",
+  "name": "van-claude",
+  "displayName": "Van Claude",
   "description": "%extension.description%",
   "version": "1.1.5",
-  "publisher": "claudine",
+  "publisher": "ekadetov",
   "license": "MIT",
-  "icon": "resources/icons/claudine-activitybar.png",
+  "icon": "resources/icons/van-claude-activitybar.png",
   "repository": {
     "type": "git",
-    "url": "https://github.com/salam/claudine"
+    "url": "https://github.com/ekadetov/van-claude"
   },
   "sponsor": {
     "url": "https://github.com/sponsors/salam"
   },
-  "homepage": "https://claudine.pro",
+  "homepage": "https://github.com/ekadetov/van-claude",
   "bugs": {
-    "url": "https://github.com/salam/claudine/issues"
+    "url": "https://github.com/ekadetov/van-claude/issues"
   },
   "keywords": [
     "kanban",
@@ -45,184 +45,184 @@
   "contributes": {
     "commands": [
       {
-        "command": "claudine.openKanban",
+        "command": "van-claude.openKanban",
         "title": "%command.openKanban%",
-        "category": "Claudine"
+        "category": "Van Claude"
       },
       {
-        "command": "claudine.refresh",
+        "command": "van-claude.refresh",
         "title": "%command.refresh%",
-        "category": "Claudine",
+        "category": "Van Claude",
         "icon": "$(refresh)"
       },
       {
-        "command": "claudine.closeEmptyClaudeTabs",
+        "command": "van-claude.closeEmptyClaudeTabs",
         "title": "%command.closeEmptyClaudeTabs%",
-        "category": "Claudine",
+        "category": "Van Claude",
         "icon": "$(clear-all)"
       },
       {
-        "command": "claudine.openConversation",
+        "command": "van-claude.openConversation",
         "title": "%command.openConversation%",
-        "category": "Claudine"
+        "category": "Van Claude"
       },
       {
-        "command": "claudine.searchConversations",
+        "command": "van-claude.searchConversations",
         "title": "%command.searchConversations%",
-        "category": "Claudine"
+        "category": "Van Claude"
       },
       {
-        "command": "claudine.newConversation",
+        "command": "van-claude.newConversation",
         "title": "%command.newConversation%",
-        "category": "Claudine",
+        "category": "Van Claude",
         "icon": "$(add)"
       },
       {
-        "command": "claudine.moveConversation",
+        "command": "van-claude.moveConversation",
         "title": "%command.moveConversation%",
-        "category": "Claudine"
+        "category": "Van Claude"
       },
       {
-        "command": "claudine.showNeedsInput",
+        "command": "van-claude.showNeedsInput",
         "title": "%command.showNeedsInput%",
-        "category": "Claudine"
+        "category": "Van Claude"
       },
       {
-        "command": "claudine.showInProgress",
+        "command": "van-claude.showInProgress",
         "title": "%command.showInProgress%",
-        "category": "Claudine"
+        "category": "Van Claude"
       },
       {
-        "command": "claudine.archiveDone",
+        "command": "van-claude.archiveDone",
         "title": "%command.archiveDone%",
-        "category": "Claudine"
+        "category": "Van Claude"
       },
       {
-        "command": "claudine.toggleSummarization",
+        "command": "van-claude.toggleSummarization",
         "title": "%command.toggleSummarization%",
-        "category": "Claudine",
+        "category": "Van Claude",
         "icon": "$(sparkle)"
       },
       {
-        "command": "claudine.regenerateIcons",
+        "command": "van-claude.regenerateIcons",
         "title": "%command.regenerateIcons%",
-        "category": "Claudine"
+        "category": "Van Claude"
       },
       {
-        "command": "claudine.openSettings",
+        "command": "van-claude.openSettings",
         "title": "%command.openSettings%",
-        "category": "Claudine"
+        "category": "Van Claude"
       },
       {
-        "command": "claudine.focusClaude",
+        "command": "van-claude.focusClaude",
         "title": "%command.focusClaude%",
-        "category": "Claudine"
+        "category": "Van Claude"
       },
       {
-        "command": "claudine.exportBoard",
+        "command": "van-claude.exportBoard",
         "title": "%command.exportBoard%",
-        "category": "Claudine"
+        "category": "Van Claude"
       },
       {
-        "command": "claudine.importBoard",
+        "command": "van-claude.importBoard",
         "title": "%command.importBoard%",
-        "category": "Claudine"
+        "category": "Van Claude"
       },
       {
-        "command": "claudine.showDiagnostics",
+        "command": "van-claude.showDiagnostics",
         "title": "%command.showDiagnostics%",
-        "category": "Claudine"
+        "category": "Van Claude"
       },
       {
-        "command": "claudine.toggleSearch",
+        "command": "van-claude.toggleSearch",
         "title": "%command.toggleSearch%",
-        "category": "Claudine",
+        "category": "Van Claude",
         "icon": "$(search)"
       },
       {
-        "command": "claudine.toggleFilter",
+        "command": "van-claude.toggleFilter",
         "title": "%command.toggleFilter%",
-        "category": "Claudine",
+        "category": "Van Claude",
         "icon": "$(filter)"
       },
       {
-        "command": "claudine.toggleCompactView",
+        "command": "van-claude.toggleCompactView",
         "title": "%command.toggleCompactView%",
-        "category": "Claudine",
+        "category": "Van Claude",
         "icon": "$(list-flat)"
       },
       {
-        "command": "claudine.toggleExpandAll",
+        "command": "van-claude.toggleExpandAll",
         "title": "%command.toggleExpandAll%",
-        "category": "Claudine",
+        "category": "Van Claude",
         "icon": "$(expand-all)"
       },
       {
-        "command": "claudine.toggleArchive",
+        "command": "van-claude.toggleArchive",
         "title": "%command.toggleArchive%",
-        "category": "Claudine",
+        "category": "Van Claude",
         "icon": "$(archive)"
       },
       {
-        "command": "claudine.zoomIn",
+        "command": "van-claude.zoomIn",
         "title": "%command.zoomIn%",
-        "category": "Claudine",
+        "category": "Van Claude",
         "icon": "$(zoom-in)"
       },
       {
-        "command": "claudine.zoomOut",
+        "command": "van-claude.zoomOut",
         "title": "%command.zoomOut%",
-        "category": "Claudine",
+        "category": "Van Claude",
         "icon": "$(zoom-out)"
       },
       {
-        "command": "claudine.zoomReset",
+        "command": "van-claude.zoomReset",
         "title": "%command.zoomReset%",
-        "category": "Claudine",
+        "category": "Van Claude",
         "icon": "$(screen-normal)"
       },
       {
-        "command": "claudine.toggleSettingsPanel",
+        "command": "van-claude.toggleSettingsPanel",
         "title": "%command.toggleSettingsPanel%",
-        "category": "Claudine",
+        "category": "Van Claude",
         "icon": "$(gear)"
       },
       {
-        "command": "claudine.toggleAbout",
+        "command": "van-claude.toggleAbout",
         "title": "%command.toggleAbout%",
-        "category": "Claudine",
+        "category": "Van Claude",
         "icon": "$(info)"
       },
       {
-        "command": "claudine.setupAgentIntegration",
+        "command": "van-claude.setupAgentIntegration",
         "title": "%command.setupAgentIntegration%",
-        "category": "Claudine",
+        "category": "Van Claude",
         "icon": "$(plug)"
       }
     ],
     "viewsContainers": {
       "panel": [
         {
-          "id": "claudine-panel",
+          "id": "van-claude-panel",
           "title": "%viewContainer.panel.title%",
-          "icon": "resources/icons/claudine-activitybar3.svg"
+          "icon": "resources/icons/van-claude-activitybar3.svg"
         }
       ]
     },
     "views": {
-      "claudine-panel": [
+      "van-claude-panel": [
         {
           "type": "webview",
-          "id": "claudine.kanbanView",
+          "id": "van-claude.kanbanView",
           "name": "%view.panel.name%",
-          "icon": "resources/icons/claudine-activitybar.png"
+          "icon": "resources/icons/van-claude-activitybar.png"
         }
       ]
     },
     "configuration": {
       "title": "%config.title%",
       "properties": {
-        "claudine.imageGenerationApi": {
+        "van-claude.imageGenerationApi": {
           "type": "string",
           "enum": [
             "openai",
@@ -232,22 +232,22 @@
           "default": "none",
           "description": "%config.imageGenerationApi.description%"
         },
-        "claudine.claudeCodePath": {
+        "van-claude.claudeCodePath": {
           "type": "string",
           "default": "~/.claude",
           "description": "%config.claudeCodePath.description%"
         },
-        "claudine.codexPath": {
+        "van-claude.codexPath": {
           "type": "string",
           "default": "~/.codex",
           "description": "%config.codexPath.description%"
         },
-        "claudine.enableSummarization": {
+        "van-claude.enableSummarization": {
           "type": "boolean",
           "default": false,
           "description": "%config.enableSummarization.description%"
         },
-        "claudine.toolbarLocation": {
+        "van-claude.toolbarLocation": {
           "type": "string",
           "enum": [
             "sidebar",
@@ -256,44 +256,44 @@
           "default": "sidebar",
           "description": "%config.toolbarLocation.description%"
         },
-        "claudine.autoRestartAfterRateLimit": {
+        "van-claude.autoRestartAfterRateLimit": {
           "type": "boolean",
           "default": false,
           "description": "%config.autoRestartAfterRateLimit.description%"
         },
-        "claudine.showTaskIcon": {
+        "van-claude.showTaskIcon": {
           "type": "boolean",
           "default": true,
           "description": "%config.showTaskIcon.description%"
         },
-        "claudine.showTaskDescription": {
+        "van-claude.showTaskDescription": {
           "type": "boolean",
           "default": true,
           "description": "%config.showTaskDescription.description%"
         },
-        "claudine.showTaskLatest": {
+        "van-claude.showTaskLatest": {
           "type": "boolean",
           "default": true,
           "description": "%config.showTaskLatest.description%"
         },
-        "claudine.showTaskGitBranch": {
+        "van-claude.showTaskGitBranch": {
           "type": "boolean",
           "default": true,
           "description": "%config.showTaskGitBranch.description%"
         },
-        "claudine.monitorWorktrees": {
+        "van-claude.monitorWorktrees": {
           "type": "boolean",
           "default": true,
-          "description": "When enabled, Claudine also scans Claude Code worktrees under each monitored workspace at .claude/worktrees/*."
+          "description": "When enabled, Van Claude also scans Claude Code worktrees under each monitored workspace at .claude/worktrees/*."
         },
-        "claudine.monitoredWorkspace": {
+        "van-claude.monitoredWorkspace": {
           "type": "object",
           "default": {
             "mode": "auto"
           },
           "description": "Which workspace path(s) to monitor for conversations. Modes: auto (use VSCode workspace), single (one path), multi (multiple paths)."
         },
-        "claudine.customTerminals": {
+        "van-claude.customTerminals": {
           "type": "array",
           "default": [],
           "description": "Custom terminal emulators for resuming conversations; the first to execute successfully is used, and configured entries are implicitly followed by preconfigured terminals for the current platform.",
@@ -303,12 +303,12 @@
             "properties": {
               "command": {
                 "type": "string",
-                "description": "Path or alias to the terminal executable. Claudine will automatically set the working directory to the conversation's workspace path."
+                "description": "Path or alias to the terminal executable. Van Claude will automatically set the working directory to the conversation's workspace path."
               },
               "args": {
                 "type": "array",
                 "items": { "type": "string" },
-                "description": "Base arguments. Claudine appends e.g. `claude --resume <session-id>` as the final argument."
+                "description": "Base arguments. Van Claude appends e.g. `claude --resume <session-id>` as the final argument."
               }
             }
           }
@@ -318,116 +318,116 @@
     "menus": {
       "view/title": [
         {
-          "command": "claudine.toggleSearch",
-          "when": "(view == claudine.kanbanView) && config.claudine.toolbarLocation != 'sidebar'",
+          "command": "van-claude.toggleSearch",
+          "when": "(view == van-claude.kanbanView) && config.van-claude.toolbarLocation != 'sidebar'",
           "group": "navigation@1"
         },
         {
-          "command": "claudine.toggleFilter",
-          "when": "(view == claudine.kanbanView) && config.claudine.toolbarLocation != 'sidebar'",
+          "command": "van-claude.toggleFilter",
+          "when": "(view == van-claude.kanbanView) && config.van-claude.toolbarLocation != 'sidebar'",
           "group": "navigation@2"
         },
         {
-          "command": "claudine.toggleCompactView",
-          "when": "(view == claudine.kanbanView) && config.claudine.toolbarLocation != 'sidebar'",
+          "command": "van-claude.toggleCompactView",
+          "when": "(view == van-claude.kanbanView) && config.van-claude.toolbarLocation != 'sidebar'",
           "group": "navigation@3"
         },
         {
-          "command": "claudine.toggleExpandAll",
-          "when": "(view == claudine.kanbanView) && config.claudine.toolbarLocation != 'sidebar'",
+          "command": "van-claude.toggleExpandAll",
+          "when": "(view == van-claude.kanbanView) && config.van-claude.toolbarLocation != 'sidebar'",
           "group": "navigation@4"
         },
         {
-          "command": "claudine.toggleSummarization",
-          "when": "(view == claudine.kanbanView) && config.claudine.toolbarLocation != 'sidebar'",
+          "command": "van-claude.toggleSummarization",
+          "when": "(view == van-claude.kanbanView) && config.van-claude.toolbarLocation != 'sidebar'",
           "group": "navigation@5"
         },
         {
-          "command": "claudine.refresh",
-          "when": "(view == claudine.kanbanView) && config.claudine.toolbarLocation != 'sidebar'",
+          "command": "van-claude.refresh",
+          "when": "(view == van-claude.kanbanView) && config.van-claude.toolbarLocation != 'sidebar'",
           "group": "navigation@6"
         },
         {
-          "command": "claudine.closeEmptyClaudeTabs",
-          "when": "(view == claudine.kanbanView) && config.claudine.toolbarLocation != 'sidebar'",
+          "command": "van-claude.closeEmptyClaudeTabs",
+          "when": "(view == van-claude.kanbanView) && config.van-claude.toolbarLocation != 'sidebar'",
           "group": "navigation@7"
         },
         {
-          "command": "claudine.toggleArchive",
-          "when": "(view == claudine.kanbanView) && config.claudine.toolbarLocation != 'sidebar'",
+          "command": "van-claude.toggleArchive",
+          "when": "(view == van-claude.kanbanView) && config.van-claude.toolbarLocation != 'sidebar'",
           "group": "navigation@8"
         },
         {
-          "command": "claudine.zoomOut",
-          "when": "(view == claudine.kanbanView) && config.claudine.toolbarLocation != 'sidebar'",
+          "command": "van-claude.zoomOut",
+          "when": "(view == van-claude.kanbanView) && config.van-claude.toolbarLocation != 'sidebar'",
           "group": "navigation@9"
         },
         {
-          "command": "claudine.zoomReset",
-          "when": "(view == claudine.kanbanView) && config.claudine.toolbarLocation != 'sidebar'",
+          "command": "van-claude.zoomReset",
+          "when": "(view == van-claude.kanbanView) && config.van-claude.toolbarLocation != 'sidebar'",
           "group": "navigation@10"
         },
         {
-          "command": "claudine.zoomIn",
-          "when": "(view == claudine.kanbanView) && config.claudine.toolbarLocation != 'sidebar'",
+          "command": "van-claude.zoomIn",
+          "when": "(view == van-claude.kanbanView) && config.van-claude.toolbarLocation != 'sidebar'",
           "group": "navigation@11"
         },
         {
-          "command": "claudine.toggleSettingsPanel",
-          "when": "(view == claudine.kanbanView) && config.claudine.toolbarLocation != 'sidebar'",
+          "command": "van-claude.toggleSettingsPanel",
+          "when": "(view == van-claude.kanbanView) && config.van-claude.toolbarLocation != 'sidebar'",
           "group": "navigation@12"
         },
         {
-          "command": "claudine.toggleAbout",
-          "when": "(view == claudine.kanbanView) && config.claudine.toolbarLocation != 'sidebar'",
+          "command": "van-claude.toggleAbout",
+          "when": "(view == van-claude.kanbanView) && config.van-claude.toolbarLocation != 'sidebar'",
           "group": "navigation@13"
         }
       ]
     },
     "keybindings": [
       {
-        "command": "claudine.openKanban",
+        "command": "van-claude.openKanban",
         "key": "ctrl+shift+k",
         "mac": "cmd+shift+k"
       },
       {
-        "command": "claudine.refresh",
+        "command": "van-claude.refresh",
         "key": "ctrl+shift+r",
         "mac": "cmd+shift+r",
-        "when": "claudine.kanbanView.visible"
+        "when": "van-claude.kanbanView.visible"
       },
       {
-        "command": "claudine.searchConversations",
+        "command": "van-claude.searchConversations",
         "key": "ctrl+shift+f",
         "mac": "cmd+shift+f",
-        "when": "claudine.kanbanView.visible"
+        "when": "van-claude.kanbanView.visible"
       },
       {
-        "command": "claudine.newConversation",
+        "command": "van-claude.newConversation",
         "key": "ctrl+shift+n",
         "mac": "cmd+shift+n",
-        "when": "claudine.kanbanView.visible"
+        "when": "van-claude.kanbanView.visible"
       },
       {
-        "command": "claudine.showNeedsInput",
+        "command": "van-claude.showNeedsInput",
         "key": "ctrl+shift+i",
         "mac": "cmd+shift+i",
-        "when": "claudine.kanbanView.visible"
+        "when": "van-claude.kanbanView.visible"
       },
       {
-        "command": "claudine.focusClaude",
+        "command": "van-claude.focusClaude",
         "key": "ctrl+shift+c",
         "mac": "cmd+shift+c"
       }
     ],
     "walkthroughs": [
       {
-        "id": "claudine.gettingStarted",
+        "id": "van-claude.gettingStarted",
         "title": "%walkthrough.gettingStarted.title%",
         "description": "%walkthrough.gettingStarted.description%",
         "steps": [
           {
-            "id": "claudine.walkthrough.installClaude",
+            "id": "van-claude.walkthrough.installClaude",
             "title": "%walkthrough.installClaude.title%",
             "description": "%walkthrough.installClaude.description%",
             "media": {
@@ -438,47 +438,47 @@
             ]
           },
           {
-            "id": "claudine.walkthrough.findBoard",
+            "id": "van-claude.walkthrough.findBoard",
             "title": "%walkthrough.findBoard.title%",
             "description": "%walkthrough.findBoard.description%",
             "media": {
               "markdown": "resources/walkthrough/find-board.md"
             },
             "completionEvents": [
-              "onCommand:claudine.openKanban"
+              "onCommand:van-claude.openKanban"
             ]
           },
           {
-            "id": "claudine.walkthrough.startConversation",
+            "id": "van-claude.walkthrough.startConversation",
             "title": "%walkthrough.startConversation.title%",
             "description": "%walkthrough.startConversation.description%",
             "media": {
               "markdown": "resources/walkthrough/start-conversation.md"
             },
             "completionEvents": [
-              "onCommand:claudine.newConversation"
+              "onCommand:van-claude.newConversation"
             ]
           },
           {
-            "id": "claudine.walkthrough.keyFeatures",
+            "id": "van-claude.walkthrough.keyFeatures",
             "title": "%walkthrough.keyFeatures.title%",
             "description": "%walkthrough.keyFeatures.description%",
             "media": {
               "markdown": "resources/walkthrough/key-features.md"
             },
             "completionEvents": [
-              "onCommand:claudine.searchConversations"
+              "onCommand:van-claude.searchConversations"
             ]
           },
           {
-            "id": "claudine.walkthrough.agentIntegration",
+            "id": "van-claude.walkthrough.agentIntegration",
             "title": "%walkthrough.agentIntegration.title%",
             "description": "%walkthrough.agentIntegration.description%",
             "media": {
               "markdown": "resources/walkthrough/agent-integration.md"
             },
             "completionEvents": [
-              "onCommand:claudine.setupAgentIntegration"
+              "onCommand:van-claude.setupAgentIntegration"
             ]
           }
         ]
@@ -486,7 +486,7 @@
     ]
   },
   "bin": {
-    "claudine": "./out-standalone/claudine.js"
+    "van-claude": "./out-standalone/van-claude.js"
   },
   "scripts": {
     "vscode:prepublish": "npm run package && npm run build:webview",
@@ -497,7 +497,7 @@
     "build:webview": "cd webview && npm run build",
     "dev:webview": "cd webview && npm run dev",
     "build:standalone": "node esbuild-standalone.mjs",
-    "standalone": "node esbuild-standalone.mjs && node out-standalone/claudine.js standalone",
+    "standalone": "node esbuild-standalone.mjs && node out-standalone/van-claude.js standalone",
     "dev:standalone": "node esbuild-standalone.mjs --watch",
     "lint": "eslint src --ext ts",
     "test": "vitest run",

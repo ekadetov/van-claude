@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="resources/icons/claudine.png" width="128" height="128" alt="Claudine logo">
+  <img src="resources/icons/van-claude.png" width="128" height="128" alt="Claudine logo">
 </p>
 
 <h1 align="center">Claudine</h1>
@@ -11,11 +11,11 @@
 <p align="center">
   <a href="https://marketplace.visualstudio.com/items?itemName=claudine.claudine"><img src="https://img.shields.io/visual-studio-marketplace/v/claudine.claudine?label=VS%20Code%20Marketplace" alt="VS Code Marketplace"></a>
   <a href="https://marketplace.visualstudio.com/items?itemName=claudine.claudine"><img src="https://img.shields.io/visual-studio-marketplace/i/claudine.claudine" alt="Installs"></a>
-  <a href="https://github.com/salam/claudine/blob/main/LICENSE"><img src="https://img.shields.io/github/license/salam/claudine" alt="License"></a>
+  <a href="https://github.com/ekadetov/van-claude/blob/main/LICENSE"><img src="https://img.shields.io/github/license/salam/claudine" alt="License"></a>
 </p>
 
 <p align="center">
-  <a href="https://claudine.pro">Website</a> &bull;
+  <a href="https://github.com/ekadetov/van-claude">Website</a> &bull;
   <a href="#installation">Installation</a> &bull;
   <a href="#features">Features</a> &bull;
   <a href="#standalone-mode">Standalone</a> &bull;
@@ -28,7 +28,7 @@
 
 Claudine is a Visual Studio Code extension that gives you a kanban-style overview of all your [Claude Code](https://docs.anthropic.com/en/docs/claude-code) and [OpenAI Codex](https://openai.com/index/codex/) conversations. It reads native JSONL session files, auto-detects status and category, and renders an interactive board directly in VS Code — or as a standalone web app in your browser.
 
-![Claudine kanban board screenshot](resources/screenshot.png)
+![Van Claude kanban board screenshot](resources/screenshot.png)
 
 ## Features
 
@@ -94,14 +94,14 @@ Claudine is a Visual Studio Code extension that gives you a kanban-style overvie
 
 ### Agent Integration
 
-- **Board control from agents** — Claude Code agents can move tasks, update titles, and set categories via `.claudine/commands.jsonl`
-- **Status bar button** — Shows when `CLAUDINE.AGENTS.md` needs setup or referencing; click to scaffold
+- **Board control from agents** — Claude Code agents can move tasks, update titles, and set categories via `.van-claude/commands.jsonl`
+- **Status bar button** — Shows when `VAN-CLAUDE.AGENTS.md` needs setup or referencing; click to scaffold
 - **Extension API** — Other extensions can query conversations, move cards, and listen for changes
 
 ### Data Portability
 
 - **Export** — Save your board as CSV, JSON (re-importable), or Trello-compatible JSON
-- **Import** — Restore conversations from a Claudine JSON export
+- **Import** — Restore conversations from a Van Claude JSON export
 
 ### Notifications
 
@@ -207,7 +207,7 @@ npm run standalone
 
 ### Standalone Configuration
 
-Standalone mode stores its configuration in `~/.claudine/`:
+Standalone mode stores its configuration in `~/.van-claude/`:
 
 | File | Purpose |
 |------|---------|
@@ -218,7 +218,7 @@ Standalone mode stores its configuration in `~/.claudine/`:
 
 ## Usage
 
-After installation, Claudine appears as a panel tab (alongside Terminal, Problems, etc.) labeled **Claudine**.
+After installation, Van Claude appears as a panel tab (alongside Terminal, Problems, etc.) labeled **Claudine**.
 
 A **Getting Started walkthrough** guides you through initial setup (also available via `Help > Get Started`).
 
@@ -235,7 +235,7 @@ A **Getting Started walkthrough** guides you through initial setup (also availab
 | Refresh | Refresh conversations |
 | Zoom +/−/Reset | Board zoom controls |
 | Settings | Open settings panel |
-| About | About Claudine |
+| About | About Van Claude |
 
 Toolbar location is configurable: **sidebar** (vertical strip, default) or **title bar** (VS Code panel header).
 
@@ -267,24 +267,24 @@ Open VS Code Settings (`Ctrl+,` / `Cmd+,`) and search for **Claudine**.
 
 | Setting | Type | Default | Description |
 |---------|------|---------|-------------|
-| `claudine.claudeCodePath` | `string` | `~/.claude` | Path to the Claude Code data directory |
-| `claudine.codexPath` | `string` | `~/.codex` | Path to the OpenAI Codex data directory |
-| `claudine.imageGenerationApi` | `string` | `none` | API for task icons: `openai`, `stability`, or `none` |
-| `claudine.enableSummarization` | `boolean` | `false` | Generate short summaries for card titles and descriptions |
-| `claudine.toolbarLocation` | `string` | `sidebar` | Toolbar placement: `sidebar` or `titlebar` |
-| `claudine.autoRestartAfterRateLimit` | `boolean` | `false` | Auto-send "continue" after rate limit resets |
-| `claudine.showTaskIcon` | `boolean` | `true` | Show task icon on cards |
-| `claudine.showTaskDescription` | `boolean` | `true` | Show description on cards |
-| `claudine.showTaskLatest` | `boolean` | `true` | Show last message preview on cards |
-| `claudine.showTaskGitBranch` | `boolean` | `true` | Show git branch badge on cards |
-| `claudine.monitorWorktrees` | `boolean` | `true` | Also scan Claude Code worktrees found under each monitored workspace at `.claude/worktrees/*` |
-| `claudine.monitoredWorkspace` | `object` | `{ mode: 'auto' }` | Monitor the current VS Code workspace, one manual path, or multiple manual paths |
+| `van-claude.claudeCodePath` | `string` | `~/.claude` | Path to the Claude Code data directory |
+| `van-claude.codexPath` | `string` | `~/.codex` | Path to the OpenAI Codex data directory |
+| `van-claude.imageGenerationApi` | `string` | `none` | API for task icons: `openai`, `stability`, or `none` |
+| `van-claude.enableSummarization` | `boolean` | `false` | Generate short summaries for card titles and descriptions |
+| `van-claude.toolbarLocation` | `string` | `sidebar` | Toolbar placement: `sidebar` or `titlebar` |
+| `van-claude.autoRestartAfterRateLimit` | `boolean` | `false` | Auto-send "continue" after rate limit resets |
+| `van-claude.showTaskIcon` | `boolean` | `true` | Show task icon on cards |
+| `van-claude.showTaskDescription` | `boolean` | `true` | Show description on cards |
+| `van-claude.showTaskLatest` | `boolean` | `true` | Show last message preview on cards |
+| `van-claude.showTaskGitBranch` | `boolean` | `true` | Show git branch badge on cards |
+| `van-claude.monitorWorktrees` | `boolean` | `true` | Also scan Claude Code worktrees found under each monitored workspace at `.claude/worktrees/*` |
+| `van-claude.monitoredWorkspace` | `object` | `{ mode: 'auto' }` | Monitor the current VS Code workspace, one manual path, or multiple manual paths |
 
 API keys are stored securely via VS Code's `SecretStorage` and configured through the in-app settings panel.
 
 ### Icon Generation
 
-When `imageGenerationApi` is set to `openai` or `stability`, Claudine generates a small icon for each conversation card using the conversation's title and description as a prompt.
+When `imageGenerationApi` is set to `openai` or `stability`, Van Claude generates a small icon for each conversation card using the conversation's title and description as a prompt.
 
 - **OpenAI** — Uses gpt-image-1 (requires an OpenAI API key)
 - **Stability** — Uses Stability AI SDXL (requires a Stability API key)
@@ -292,7 +292,7 @@ When `imageGenerationApi` is set to `openai` or `stability`, Claudine generates 
 
 ### Summarization
 
-When enabled, Claudine uses the Claude Code CLI to generate concise titles and descriptions for conversation cards. Summaries are cached and applied non-blocking. Toggle between original and summarized text using the star button in the sidebar.
+When enabled, Van Claude uses the Claude Code CLI to generate concise titles and descriptions for conversation cards. Summaries are cached and applied non-blocking. Toggle between original and summarized text using the star button in the sidebar.
 
 ## Commands
 
@@ -300,7 +300,7 @@ Open the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`) and type "Claudine":
 
 | Command | Keybinding | Description |
 | ------- | ---------- | ----------- |
-| Open Kanban Board | `Cmd+Shift+K` | Focus the Claudine board |
+| Open Kanban Board | `Cmd+Shift+K` | Focus the Van Claude board |
 | Refresh Conversations | `Cmd+Shift+R` | Re-scan JSONL files and update the board |
 | Open Conversation... | | Pick a conversation from a list and open it |
 | Search Conversations... | `Cmd+Shift+F` | Search text across all JSONL files |
@@ -314,10 +314,10 @@ Open the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`) and type "Claudine":
 | Toggle AI Summarization | | Enable or disable AI-generated card summaries |
 | Regenerate All Icons | | Clear and regenerate all conversation icons |
 | Export Board... | | Save the board as CSV, JSON, or Trello format |
-| Import Board... | | Load conversations from a Claudine JSON export |
+| Import Board... | | Load conversations from a Van Claude JSON export |
 | Show Diagnostics | | Display extension health info (paths, watcher, counts) |
-| Open Settings | | Jump to Claudine settings in VS Code |
-| Setup Agent Integration | | Scaffold `CLAUDINE.AGENTS.md` into workspace |
+| Open Settings | | Jump to Van Claude settings in VS Code |
+| Setup Agent Integration | | Scaffold `VAN-CLAUDE.AGENTS.md` into workspace |
 | Toggle Search | | Show/hide the in-board search bar |
 | Toggle Filter | | Show/hide the category filter bar |
 | Toggle Compact View | | Switch between compact and full card layouts |
@@ -384,7 +384,7 @@ claudine/
 ├── resources/
 │   ├── icons/                     # Extension icons (PNG + SVG)
 │   ├── walkthrough/               # Getting Started walkthrough steps
-│   └── CLAUDINE.AGENTS.md        # Template for agent integration
+│   └── VAN-CLAUDE.AGENTS.md        # Template for agent integration
 ├── l10n/                          # Runtime translation bundles
 ├── package.nls.json               # English i18n strings
 ├── package.nls.{de,fr,es,it}.json # Translated i18n strings
@@ -428,7 +428,7 @@ The extension and webview communicate via `postMessage`. All message types are d
 ### Setup
 
 ```bash
-git clone https://github.com/salam/claudine.git
+git clone https://github.com/ekadetov/van-claude.git
 cd claudine
 npm install
 cd webview && npm install && cd ..
@@ -466,7 +466,7 @@ npm test
 
 1. Open the project in VS Code
 2. Press `F5` to launch the Extension Development Host
-3. The Claudine panel appears in the bottom panel area
+3. The Van Claude panel appears in the bottom panel area
 4. Changes to the extension require restarting the debug session
 5. Changes to the webview require rebuilding (`npm run build:webview`) and reloading the webview
 
@@ -504,7 +504,7 @@ Parsing is incremental — on file changes, only newly appended bytes are read a
 
 The `StateManager` merges parsed data with saved state, preserving manual overrides (like marking a conversation as "Done") until new activity is detected.
 
-For OpenAI Codex, the `CodexSessionParser` reads sessions from the date-tree layout (`~/.codex/sessions/YYYY/MM/DD/*.jsonl`) and maps Codex event types to Claudine statuses.
+For OpenAI Codex, the `CodexSessionParser` reads sessions from the date-tree layout (`~/.codex/sessions/YYYY/MM/DD/*.jsonl`) and maps Codex event types to Van Claude statuses.
 
 ## Contributing
 
@@ -525,5 +525,5 @@ Developed by [@salam](https://github.com/salam) and contributors.
 ---
 
 <p align="center">
-  <a href="https://claudine.pro">claudine.pro</a>
+  <a href="https://github.com/ekadetov/van-claude">claudine.pro</a>
 </p>

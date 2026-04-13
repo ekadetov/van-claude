@@ -54,7 +54,7 @@ class VSCodeAPIWrapper {
     }
     // Standalone: use localStorage
     try {
-      const stored = localStorage.getItem('claudine-state');
+      const stored = localStorage.getItem('van-claude-state');
       return stored ? JSON.parse(stored) as T : undefined;
     } catch {
       return undefined;
@@ -66,7 +66,7 @@ class VSCodeAPIWrapper {
       this.vscode.setState(state);
     } else {
       try {
-        localStorage.setItem('claudine-state', JSON.stringify(state));
+        localStorage.setItem('van-claude-state', JSON.stringify(state));
       } catch {
         // localStorage may be full or unavailable
       }

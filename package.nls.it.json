@@ -42,15 +42,15 @@
   "config.showTaskLatest.description": "Mostra l'ultimo messaggio nelle schede attività",
   "config.showTaskGitBranch.description": "Mostra il branch git nelle schede attività",
   "walkthrough.gettingStarted.title": "Introduzione a Claudine",
-  "walkthrough.gettingStarted.description": "Scopri come usare la bacheca Kanban di Claudine per gestire le tue conversazioni Claude Code.",
+  "walkthrough.gettingStarted.description": "Scopri come usare la bacheca Kanban di Van Claude per gestire le tue conversazioni Claude Code.",
   "walkthrough.installClaude.title": "Installa Claude Code",
   "walkthrough.installClaude.description": "Claudine richiede l'estensione Claude Code per individuare le conversazioni.\n\n[Apri estensioni](command:workbench.extensions.search?%22anthropic.claude-code%22)",
   "walkthrough.findBoard.title": "Apri la bacheca",
-  "walkthrough.findBoard.description": "Apri la bacheca Kanban di Claudine per vedere le tue conversazioni a colpo d'occhio.\n\n[Apri bacheca Claudine](command:claudine.openKanban)",
+  "walkthrough.findBoard.description": "Apri la bacheca Kanban di Van Claude per vedere le tue conversazioni a colpo d'occhio.\n\n[Apri bacheca Claudine](command:van-claude.openKanban)",
   "walkthrough.startConversation.title": "Avvia una conversazione",
-  "walkthrough.startConversation.description": "Crea la tua prima conversazione Claude Code. Apparirà automaticamente sulla bacheca.\n\n[Nuova conversazione](command:claudine.newConversation)",
+  "walkthrough.startConversation.description": "Crea la tua prima conversazione Claude Code. Apparirà automaticamente sulla bacheca.\n\n[Nuova conversazione](command:van-claude.newConversation)",
   "walkthrough.keyFeatures.title": "Esplora le funzionalità principali",
-  "walkthrough.keyFeatures.description": "Ricerca, filtro, trascinamento e scorciatoie da tastiera per gestire la tua bacheca.\n\n[Cerca conversazioni](command:claudine.searchConversations)",
+  "walkthrough.keyFeatures.description": "Ricerca, filtro, trascinamento e scorciatoie da tastiera per gestire la tua bacheca.\n\n[Cerca conversazioni](command:van-claude.searchConversations)",
   "walkthrough.agentIntegration.title": "Configura integrazione agenti",
-  "walkthrough.agentIntegration.description": "Consenti agli agenti Claude Code di controllare automaticamente la bacheca.\n\n[Configura integrazione agenti](command:claudine.setupAgentIntegration)"
+  "walkthrough.agentIntegration.description": "Consenti agli agenti Claude Code di controllare automaticamente la bacheca.\n\n[Configura integrazione agenti](command:van-claude.setupAgentIntegration)"
 }

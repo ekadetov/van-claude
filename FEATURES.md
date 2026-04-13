@@ -85,7 +85,7 @@
 
 - [x] Click card title to open in Claude Code editor
 - [x] Inline prompt input to send follow-up messages from the board
-- [x] Quick Ideas / Drafts in To Do column (multi-line, persisted to `.claudine/drafts.json`)
+- [x] Quick Ideas / Drafts in To Do column (multi-line, persisted to `.van-claude/drafts.json`)
 - [x] Start new conversation from draft or command palette
 - [x] Move conversation to status via command palette
 
@@ -117,9 +117,9 @@
 
 ## State Persistence
 
-- [x] Board state saved to `.claudine/state.json` (workspace) or VS Code global state (fallback)
-- [x] Drafts saved to `.claudine/drafts.json`
-- [x] Icons saved to `.claudine/icons/<id>.png`
+- [x] Board state saved to `.van-claude/state.json` (workspace) or VS Code global state (fallback)
+- [x] Drafts saved to `.van-claude/drafts.json`
+- [x] Icons saved to `.van-claude/icons/<id>.png`
 - [x] Debounced saves (200ms) with synchronous flush on deactivation
 - [x] Manual overrides preserved across re-parses
 
@@ -138,16 +138,16 @@
 
 ## Agent Integration
 
-- [x] Claude agents control the board via `.claudine/commands.jsonl`
+- [x] Claude agents control the board via `.van-claude/commands.jsonl`
 - [x] Commands: move, update, set-category (with task resolution by ID/title/substring)
-- [x] Results written to `.claudine/command-results.json`
-- [x] `setupAgentIntegration` command scaffolds `CLAUDINE.AGENTS.md`
+- [x] Results written to `.van-claude/command-results.json`
+- [x] `setupAgentIntegration` command scaffolds `VAN-CLAUDE.AGENTS.md`
 - [x] Status bar button: missing → setup prompt, unreferenced → warning, ok → hidden
 
 ## Data Portability
 
-- [x] Export: CSV, Claudine JSON (re-importable), Trello-compatible JSON
-- [x] Import: merge from Claudine JSON export
+- [x] Export: CSV, Van Claude JSON (re-importable), Trello-compatible JSON
+- [x] Import: merge from Van Claude JSON export
 
 ## Standalone Web Server Mode
 
@@ -159,7 +159,7 @@
 - [x] Auto-exclude temp/system directories
 - [x] Desktop browser notifications for needs-input
 - [x] Theme toggle (system / light / dark)
-- [x] Settings persistence to `~/.claudine/config.json`
+- [x] Settings persistence to `~/.van-claude/config.json`
 - [x] Monitored Workspace setting — auto (VSCode workspace), single path, or multiple paths with native folder picker
 - [x] Graceful shutdown on SIGINT/SIGTERM
 

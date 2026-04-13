@@ -42,15 +42,15 @@
   "config.showTaskLatest.description": "Mostrar el último mensaje en las tarjetas de tareas",
   "config.showTaskGitBranch.description": "Mostrar la rama de git en las tarjetas de tareas",
   "walkthrough.gettingStarted.title": "Primeros pasos con Claudine",
-  "walkthrough.gettingStarted.description": "Aprende a usar el tablero Kanban de Claudine para gestionar tus conversaciones de Claude Code.",
+  "walkthrough.gettingStarted.description": "Aprende a usar el tablero Kanban de Van Claude para gestionar tus conversaciones de Claude Code.",
   "walkthrough.installClaude.title": "Instalar Claude Code",
   "walkthrough.installClaude.description": "Claudine requiere la extensión Claude Code para descubrir conversaciones.\n\n[Abrir extensiones](command:workbench.extensions.search?%22anthropic.claude-code%22)",
   "walkthrough.findBoard.title": "Abrir el tablero",
-  "walkthrough.findBoard.description": "Abre el tablero Kanban de Claudine para ver tus conversaciones de un vistazo.\n\n[Abrir tablero de Claudine](command:claudine.openKanban)",
+  "walkthrough.findBoard.description": "Abre el tablero Kanban de Van Claude para ver tus conversaciones de un vistazo.\n\n[Abrir tablero de Claudine](command:van-claude.openKanban)",
   "walkthrough.startConversation.title": "Iniciar una conversación",
-  "walkthrough.startConversation.description": "Crea tu primera conversación de Claude Code. Aparecerá automáticamente en el tablero.\n\n[Nueva conversación](command:claudine.newConversation)",
+  "walkthrough.startConversation.description": "Crea tu primera conversación de Claude Code. Aparecerá automáticamente en el tablero.\n\n[Nueva conversación](command:van-claude.newConversation)",
   "walkthrough.keyFeatures.title": "Explorar funciones clave",
-  "walkthrough.keyFeatures.description": "Búsqueda, filtro, arrastrar y soltar, y atajos de teclado para gestionar tu tablero.\n\n[Buscar conversaciones](command:claudine.searchConversations)",
+  "walkthrough.keyFeatures.description": "Búsqueda, filtro, arrastrar y soltar, y atajos de teclado para gestionar tu tablero.\n\n[Buscar conversaciones](command:van-claude.searchConversations)",
   "walkthrough.agentIntegration.title": "Configurar integración de agentes",
-  "walkthrough.agentIntegration.description": "Permite que los agentes de Claude Code controlen el tablero automáticamente.\n\n[Configurar integración de agentes](command:claudine.setupAgentIntegration)"
+  "walkthrough.agentIntegration.description": "Permite que los agentes de Claude Code controlen el tablero automáticamente.\n\n[Configurar integración de agentes](command:van-claude.setupAgentIntegration)"
 }
