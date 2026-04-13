@@ -494,18 +494,12 @@
     "van-claude": "./out-standalone/van-claude.js"
   },
   "scripts": {
-    "vscode:prepublish": "npm run package && npm run build:webview",
-    "compile": "node esbuild.mjs",
-    "watch": "node esbuild.mjs --watch",
-    "package": "node esbuild.mjs --production",
-    "compile:check": "tsc -p ./ --noEmit",
-    "build:webview": "cd webview && npm run build",
-    "dev:webview": "cd webview && npm run dev",
-    "build:standalone": "node esbuild-standalone.mjs",
-    "standalone": "node esbuild-standalone.mjs && node out-standalone/van-claude.js standalone",
-    "dev:standalone": "node esbuild-standalone.mjs --watch",
-    "lint": "eslint src --ext ts",
-    "test": "vitest run",
+    "dev":        "cargo tauri dev",
+    "build":      "cargo tauri build",
+    "dev:ui":     "cd ui && npm run dev",
+    "build:ui":   "cd ui && npm run build",
+    "test":       "cargo test --manifest-path src-tauri/Cargo.toml",
+    "test:ts":    "vitest run",
     "test:watch": "vitest"
   },
   "dependencies": {

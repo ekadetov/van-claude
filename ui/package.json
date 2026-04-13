@@ -1,0 +1,22 @@
+{
+  "name": "van-claude-ui",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "check": "svelte-check --tsconfig ./tsconfig.json"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2",
+    "svelte-dnd-action": "^0.9.51"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^3",
+    "svelte": "^5",
+    "svelte-check": "^3",
+    "typescript": "^5",
+    "vite": "^5"
+  }
+}
