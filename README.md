@@ -1,21 +1,23 @@
 <p align="center">
-  <img src="resources/icons/van-claude.png" width="128" height="128" alt="Claudine logo">
+  <img src="resources/icons/van-claude.png" width="128" height="128" alt="Van Claude logo">
 </p>
 
-<h1 align="center">Claudine</h1>
+<h1 align="center">Van Claude</h1>
 
 <p align="center">
-  <strong>A kanban board for managing Claude Code and OpenAI Codex conversations</strong>
-</p>
-
-<p align="center">
-  <a href="https://marketplace.visualstudio.com/items?itemName=claudine.claudine"><img src="https://img.shields.io/visual-studio-marketplace/v/claudine.claudine?label=VS%20Code%20Marketplace" alt="VS Code Marketplace"></a>
-  <a href="https://marketplace.visualstudio.com/items?itemName=claudine.claudine"><img src="https://img.shields.io/visual-studio-marketplace/i/claudine.claudine" alt="Installs"></a>
-  <a href="https://github.com/ekadetov/van-claude/blob/main/LICENSE"><img src="https://img.shields.io/github/license/salam/claudine" alt="License"></a>
+  <strong>Van Claude does the splits so you don't have to.</strong>
 </p>
 
 <p align="center">
-  <a href="https://github.com/ekadetov/van-claude">Website</a> &bull;
+  Claude Code session dashboard. Full splits, total observability.
+</p>
+
+<p align="center">
+  <a href="https://github.com/ekadetov/van-claude/blob/main/LICENSE"><img src="https://img.shields.io/github/license/ekadetov/van-claude" alt="License"></a>
+  <a href="https://github.com/ekadetov/van-claude/issues"><img src="https://img.shields.io/github/issues/ekadetov/van-claude" alt="Issues"></a>
+</p>
+
+<p align="center">
   <a href="#installation">Installation</a> &bull;
   <a href="#features">Features</a> &bull;
   <a href="#standalone-mode">Standalone</a> &bull;
@@ -26,7 +28,9 @@
 
 ---
 
-Claudine is a Visual Studio Code extension that gives you a kanban-style overview of all your [Claude Code](https://docs.anthropic.com/en/docs/claude-code) and [OpenAI Codex](https://openai.com/index/codex/) conversations. It reads native JSONL session files, auto-detects status and category, and renders an interactive board directly in VS Code — or as a standalone web app in your browser.
+Van Claude is a VS Code extension and standalone web app that gives you a kanban-style overview of all your [Claude Code](https://docs.anthropic.com/en/docs/claude-code) and [OpenAI Codex](https://openai.com/index/codex/) conversations. It reads native JSONL session files, auto-detects status and category, and renders an interactive board directly in VS Code — or as a standalone web app in your browser.
+
+> Based on [salam/claudine](https://github.com/salam/claudine) (MIT).
 
 ![Van Claude kanban board screenshot](resources/screenshot.png)
 
