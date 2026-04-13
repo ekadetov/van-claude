@@ -299,7 +299,10 @@
           "description": "Custom terminal emulators for resuming conversations; the first to execute successfully is used, and configured entries are implicitly followed by preconfigured terminals for the current platform.",
           "items": {
             "type": "object",
-            "required": ["command", "args"],
+            "required": [
+              "command",
+              "args"
+            ],
             "properties": {
               "command": {
                 "type": "string",
@@ -307,7 +310,9 @@
               },
               "args": {
                 "type": "array",
-                "items": { "type": "string" },
+                "items": {
+                  "type": "string"
+                },
                 "description": "Base arguments. Van Claude appends e.g. `claude --resume <session-id>` as the final argument."
               }
             }
@@ -511,8 +516,8 @@
     "@types/node": "^20.10.0",
     "@types/vscode": "^1.85.0",
     "@types/ws": "^8.5.0",
-    "@typescript-eslint/eslint-plugin": "^6.13.0",
-    "@typescript-eslint/parser": "^6.13.0",
+    "@typescript-eslint/eslint-plugin": "^8.58.1",
+    "@typescript-eslint/parser": "^8.58.1",
     "esbuild": "^0.27.3",
     "eslint": "^8.54.0",
     "typescript": "^5.3.0",
