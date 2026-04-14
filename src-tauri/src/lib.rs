@@ -45,13 +45,15 @@ pub fn run() {
                         match event {
                             watcher::WatchEvent::Changed(path) => {
                                 if let Some(conv) = parser::parse_file(&path) {
-                                    {
-                                        let mut st =
-                                            watch_state.lock().unwrap_or_else(|e| e.into_inner());
-                                        st.upsert(conv.clone());
+                                    let id = conv.id.clone();
+                                    let mut st =
+                                        watch_state.lock().unwrap_or_else(|e| e.into_inner());
+                                    st.upsert(conv);
+                                    if let Some(final_conv) = st.get(&id).cloned() {
+                                        drop(st);
+                                        let _ = watch_app
+                                            .emit("van-claude://conversation-updated", &final_conv);
                                     }
-                                    let _ =
-                                        watch_app.emit("van-claude://conversation-updated", &conv);
                                 }
                             }
                             watcher::WatchEvent::Deleted(path) => {
