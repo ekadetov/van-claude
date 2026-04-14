@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { conversations } from '../store';
+  import { conversations, searchResults } from '../store';
   import Column from './Column.svelte';
   import type { ConversationStatus } from '../types';
 
@@ -11,6 +11,10 @@
     { id: 'done',        label: 'Done' },
     { id: 'cancelled',   label: 'Cancelled' },
   ];
+
+  $: filtered = ($searchResults && $searchResults.length > 0)
+    ? $conversations.filter(c => $searchResults!.includes(c.id))
+    : $conversations;
 </script>
 
 <div class="board">
@@ -18,7 +22,7 @@
     <Column
       status={col.id}
       label={col.label}
-      items={$conversations.filter(c => c.status === col.id)}
+      items={filtered.filter(c => c.status === col.id)}
     />
   {/each}
 </div>
