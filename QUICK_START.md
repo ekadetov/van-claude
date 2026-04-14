@@ -2,63 +2,76 @@
 
 Get up and running with Van Claude in under 2 minutes.
 
-## 1. Install
+## 1. Prerequisites
 
-Open VS Code, press `Cmd+Shift+X` (or `Ctrl+Shift+X`), search for **Claudine**, and click **Install**.
+- [Rust + Cargo](https://rustup.rs) (stable toolchain)
+- [Node.js](https://nodejs.org) 18 or later
+- [Claude Code](https://claude.ai/code) installed and used at least once
+  (Van Claude reads the conversation logs it creates at `~/.claude/projects/`)
 
-> Van Claude requires the [Claude Code](https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code) extension. Install it first if you haven't already.
+## 2. Install Dependencies
 
-## 2. Open the Board
+```bash
+# Install root dev dependencies
+npm install
 
-Press `Cmd+Shift+K` (or `Ctrl+Shift+K`) to open the Van Claude kanban board. It appears in the bottom panel alongside Terminal and Problems.
+# Install UI dependencies
+cd ui && npm install && cd ..
+```
 
-## 3. Start a Conversation
+## 3. Run in Development Mode
 
-Press `Cmd+Shift+N` to start a new Claude Code conversation. It will automatically appear as a card on the board.
+```bash
+npm run dev
+```
 
-## 4. Watch It Work
+This launches the Tauri window. The board loads all Claude Code conversations
+found under `~/.claude/projects/` automatically.
 
-As you and Claude talk, the card moves through columns automatically:
+## 4. The Board
+
+Conversations appear as cards in six columns:
 
 | Column | Meaning |
 |--------|---------|
-| **To Do** | Conversation created, no response yet |
+| **To Do** | Conversation created, no activity yet |
 | **Needs Input** | Claude asked you a question |
-| **In Progress** | Claude is working (tool use, writing code) |
-| **In Review** | Claude says it's done — review the result |
-| **Done** | You marked it complete (drag and drop) |
+| **In Progress** | Claude is actively working |
+| **In Review** | Claude finished -- review the result |
+| **Done** | Marked complete |
+| **Cancelled** | Abandoned or cancelled |
 
-## 5. Use the Toolbar
+Claude Code updates conversation files as you work. Van Claude watches those
+files and moves cards automatically. You can also drag cards between columns
+manually -- that placement is remembered even when files change.
 
-The sidebar toolbar gives you quick access to everything:
+## 5. Open a Conversation
 
-- **Search** — Full-text search across all conversations and JSONL content
-- **Filter** — Filter by category (Bug, Feature, Task, etc.)
-- **Compact view** — Toggle between full and compact card layouts
-- **Expand all** — Expand or collapse all cards at once
-- **Summarize** — AI-powered title and description summaries
-- **Refresh** — Re-scan conversation files
-- **Settings** — Configure API keys, view location, and more
+Double-click any card to open that conversation in your terminal via
+`claude --resume <session-id>`.
 
-## 6. Keyboard Shortcuts
+## 6. Search
 
-| Shortcut | Action |
-|----------|--------|
-| `Cmd+Shift+K` | Open kanban board |
-| `Cmd+Shift+N` | New conversation |
-| `Cmd+Shift+F` | Search conversations |
-| `Cmd+Shift+R` | Refresh board |
-| `Cmd+Shift+I` | Show conversations needing input |
-| `Cmd+Shift+C` | Focus active Claude tab |
+Type in the search bar to filter cards by title, description, or git branch.
+Results update as you type (300 ms debounce).
 
-Replace `Cmd` with `Ctrl` on Windows/Linux.
+## 7. Settings
 
-## 7. Go Further
+Click the gear icon in the toolbar to configure:
 
-- **Standalone mode** — Run `npm run standalone` to use Van Claude in the browser without VS Code
-- **Export** — Save your board as CSV, JSON, or Trello format
-- **Agent integration** — Let Claude Code agents control the board automatically via `VAN-CLAUDE.AGENTS.md`
+- **Claude Code path** -- where your conversation logs live (default: `~/.claude`)
+- **Theme** -- dark / light / system
+- **Editor** -- terminal command used when opening conversations
+- **Show git branch** -- toggle the branch tag on each card
+
+## 8. Build for Distribution
+
+```bash
+npm run build
+```
+
+The signed app bundle is written to `src-tauri/target/release/bundle/`.
 
 ---
 
-Questions? Open an issue at [github.com/salam/claudine](https://github.com/ekadetov/van-claude/issues).
+Questions? Open an issue at [github.com/ekadetov/van-claude/issues](https://github.com/ekadetov/van-claude/issues).
