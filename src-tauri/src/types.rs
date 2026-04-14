@@ -1,6 +1,6 @@
 use serde::{Deserialize, Serialize};
 
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "kebab-case")]
 pub enum ConversationStatus {
     Todo,
@@ -12,7 +12,7 @@ pub enum ConversationStatus {
     Archived,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "kebab-case")]
 pub enum ConversationCategory {
     UserStory,
@@ -22,7 +22,7 @@ pub enum ConversationCategory {
     Task,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "kebab-case")]
 pub enum SidechainStepStatus {
     Running,
@@ -174,8 +174,14 @@ mod tests {
             manually_moved: false,
         };
         let json = serde_json::to_value(&c).unwrap();
-        assert!(json.get("hasError").is_some(), "expected camelCase hasError");
+        assert!(
+            json.get("hasError").is_some(),
+            "expected camelCase hasError"
+        );
         assert!(json.get("has_error").is_none(), "expected no snake_case");
-        assert!(json.get("manually_moved").is_none(), "manually_moved must be skipped");
+        assert!(
+            json.get("manually_moved").is_none(),
+            "manually_moved must be skipped"
+        );
     }
 }
