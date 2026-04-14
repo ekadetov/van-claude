@@ -1,5 +1,12 @@
 # Release Notes
 
+## Version 1.2.16 (Apr 14 2026, 00:00)
+
+* **Fix: Search bar now filters the board** -- typing in the search bar actually hides non-matching cards from all columns; previously the bar queried data but the board ignored results
+* **Fix: Cards no longer jump columns on file change** -- manually moved cards stay in their chosen column when the underlying JSONL file is updated by Claude Code
+* **Fix: No more crashes with emoji/CJK text** -- titles, descriptions, and Bash command previews containing multi-byte characters no longer cause a panic
+* **Fix: App no longer crashes when claude path is set to bare "~"** -- the tilde path resolver now handles the bare `~` value without panicking
+
 ## Version 1.2.15 (Mar 26 2026, 09:19)
 
 * **Provider-aware "Open in" menu** — standalone mode now shows context-aware options: Codex conversations offer "Open in Codex (VSCode)" and "Open in Codex (Cursor)"; Claude Code conversations offer "Resume in Terminal". All conversations show "Open in VSCode" and "Open in Cursor" as general editor options

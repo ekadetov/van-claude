@@ -1,5 +1,33 @@
 # Bugfixes
 
+## BUG25 — resolve_claude_path panics on bare "~" config value
+
+- **Reported:** 2026-04-14
+- **Symptom:** App crashes (panic) when `claudeCodePath` is set to exactly `"~"` in config.
+- **Root cause:** `resolve_claude_path` sliced `&config_path[2..]` unconditionally when the path starts with `~`. A bare `"~"` is 1 byte so index 2 is out of bounds.
+- [✔️] Fixed — replaced slice with `strip_prefix("~/")` and an explicit `config_path == "~"` branch
+
+## BUG26 — Watcher emits pre-override conversation status, bouncing cards
+
+- **Reported:** 2026-04-14
+- **Symptom:** A card manually moved to another column jumps back to the parser-derived column whenever the underlying JSONL file changes.
+- **Root cause:** After `st.upsert(conv.clone())`, `lib.rs` emitted the original parser-derived `conv` instead of reading the (potentially status-overridden) entry back from state.
+- [✔️] Fixed — watcher now reads the conversation back from state after upsert and emits that version
+
+## BUG27 — Panic on multi-byte UTF-8 in truncate / format_tool_summary / extract_last_message
+
+- **Reported:** 2026-04-14
+- **Symptom:** App panics when a conversation contains emoji, CJK, or accented characters in the title, description, last message, or a Bash command summary.
+- **Root cause:** Three locations in `parser.rs` used raw byte-index slicing (`&s[..n]`) that can split a multi-byte codepoint: `truncate`, the `Bash` arm of `format_tool_summary`, and the tail slice in `extract_last_message`.
+- [✔️] Fixed — all three sites now use `floor_char_boundary` (already used elsewhere in the file) to find a safe slice boundary
+
+## BUG28 — Search bar does not filter the board
+
+- **Reported:** 2026-04-14
+- **Symptom:** Typing in the search bar returns results (IDs populate `searchResults` store) but the board columns continue to show all conversations.
+- **Root cause:** `Board.svelte` read only `$conversations` and never consulted `searchResults`.
+- [✔️] Fixed — added reactive `filtered` derived from `$conversations` filtered by `$searchResults`; columns use `filtered` instead of `$conversations`
+
 ## BUG1 — Ghost "Untitled Conversation" tasks
 - **Reported:** 2026-02-08
 - **Symptom:** Random "Untitled Conversation" cards appear on the board that seem to be fragments or steps from other conversations.
