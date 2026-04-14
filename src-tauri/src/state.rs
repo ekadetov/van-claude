@@ -5,7 +5,7 @@ use std::sync::{Arc, Mutex};
 use crate::types::{Conversation, ConversationStatus};
 
 /// Persisted overrides: manually-moved statuses that survive restarts.
-#[derive(serde::Serialize, serde::Deserialize, Default)]
+#[derive(serde::Serialize, serde::Deserialize, Default, Debug)]
 struct PersistedOverrides {
     /// Maps session ID -> status string for manually-moved conversations.
     moves: HashMap<String, String>,
@@ -18,7 +18,7 @@ fn state_path() -> PathBuf {
         .join("state.json")
 }
 
-#[derive(Default)]
+#[derive(Debug, Default)]
 pub struct AppState {
     conversations: HashMap<String, Conversation>,
 }
@@ -86,16 +86,22 @@ impl AppState {
             .conversations
             .values()
             .filter(|c| c.manually_moved)
-            .map(|c| (c.id.clone(), serde_json::to_string(&c.status).unwrap_or_default()))
+            .map(|c| {
+                (
+                    c.id.clone(),
+                    serde_json::to_string(&c.status).unwrap_or_default(),
+                )
+            })
             .collect();
         let overrides = PersistedOverrides { moves };
-        let json = serde_json::to_string_pretty(&overrides)
-            .map_err(|e| std::io::Error::new(std::io::ErrorKind::Other, e))?;
-        std::fs::write(path, json)
+        let json = serde_json::to_string_pretty(&overrides).map_err(std::io::Error::other)?;
+        let tmp = path.with_extension("tmp");
+        std::fs::write(&tmp, json)?;
+        std::fs::rename(&tmp, &path)
     }
 
     /// Restore persisted overrides and apply them to the given conversations.
-    pub fn load_overrides(&self) -> PersistedOverrides {
+    pub(crate) fn load_overrides(&self) -> PersistedOverrides {
         let path = state_path();
         if !path.exists() {
             return PersistedOverrides::default();
@@ -107,7 +113,7 @@ impl AppState {
     }
 
     /// Apply persisted overrides to a freshly-scanned conversation list.
-    pub fn apply_overrides(&mut self, overrides: &PersistedOverrides) {
+    pub(crate) fn apply_overrides(&mut self, overrides: &PersistedOverrides) {
         for (id, status_str) in &overrides.moves {
             if let Some(conv) = self.conversations.get_mut(id) {
                 if let Ok(status) = serde_json::from_str(status_str) {
@@ -188,7 +194,10 @@ mod tests {
         // File watcher update arrives with InProgress
         state.upsert(make_conv("a", ConversationStatus::InProgress));
         // Status should remain Done (manually moved)
-        assert!(matches!(state.get("a").unwrap().status, ConversationStatus::Done));
+        assert!(matches!(
+            state.get("a").unwrap().status,
+            ConversationStatus::Done
+        ));
     }
 
     #[test]
