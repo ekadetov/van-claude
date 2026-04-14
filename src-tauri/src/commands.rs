@@ -183,9 +183,11 @@ pub async fn open_in_editor(workspace_path: String, editor: String) -> CmdResult
 }
 
 pub fn resolve_claude_path(config_path: &str) -> std::path::PathBuf {
-    if config_path.starts_with('~') {
+    if config_path == "~" {
+        dirs::home_dir().unwrap_or_default()
+    } else if let Some(rest) = config_path.strip_prefix("~/") {
         let home = dirs::home_dir().unwrap_or_default();
-        home.join(&config_path[2..])
+        home.join(rest)
     } else {
         std::path::PathBuf::from(config_path)
     }
@@ -310,4 +312,30 @@ pub async fn refresh(app: AppHandle, state: State<'_, SharedState>) -> CmdResult
     let state_clone = state.inner().clone();
     run_refresh(app, state_clone).await;
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// BUG-T1: resolve_claude_path must not panic on bare "~"
+    #[test]
+    fn resolve_bare_tilde_does_not_panic() {
+        let result = resolve_claude_path("~");
+        // Should equal home dir (non-empty path)
+        assert!(result.as_os_str().len() > 0);
+    }
+
+    #[test]
+    fn resolve_tilde_slash_path_joins_correctly() {
+        let result = resolve_claude_path("~/.claude");
+        let home = dirs::home_dir().unwrap_or_default();
+        assert_eq!(result, home.join(".claude"));
+    }
+
+    #[test]
+    fn resolve_absolute_path_unchanged() {
+        let result = resolve_claude_path("/tmp/test");
+        assert_eq!(result, std::path::PathBuf::from("/tmp/test"));
+    }
 }
