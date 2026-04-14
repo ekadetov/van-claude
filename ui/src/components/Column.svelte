@@ -15,6 +15,8 @@
 
   async function handleDrop(e: CustomEvent<{ items: Conversation[] }>) {
     items = e.detail.items;
+    // Only call moveConversation for items that were dragged INTO this column
+    // (they still carry their source column's status; items native to this column have status === this column's status)
     for (const item of items) {
       if (item.status !== status) {
         await moveConversation(item.id, status);

@@ -11,6 +11,7 @@
     const current = $config.theme;
     const next = current === 'dark' ? 'light' : current === 'light' ? 'auto' : 'dark';
     await setConfig('theme', next);
+    config.update(c => ({ ...c, theme: next }));
     const resolved = next === 'auto'
       ? (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') : next;
     document.documentElement.setAttribute('data-theme', resolved);
@@ -23,7 +24,7 @@
     <button title="Search" on:click={() => { showSearch = !showSearch; if (!showSearch) searchResults.set(null); }}>
       🔍
     </button>
-    <button title="Refresh" on:click={() => refresh()}>↻</button>
+    <button title="Refresh" on:click={() => refresh().catch(console.error)}>↻</button>
     <button title="Theme" on:click={cycleTheme}>
       {#if $config.theme === 'dark'}🌙{:else if $config.theme === 'light'}☀️{:else}⚙️{/if}
     </button>
