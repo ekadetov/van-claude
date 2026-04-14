@@ -2,13 +2,9 @@ import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   test: {
-    include: ['src/test/**/*.test.ts'],
+    include: ['**/*.test.ts'],
+    exclude: ['node_modules/**', 'ui/node_modules/**', 'src-tauri/**'],
     globals: true,
     environment: 'node',
-  },
-  resolve: {
-    alias: {
-      vscode: new URL('./src/test/__mocks__/vscode.ts', import.meta.url).pathname,
-    },
   },
 });
