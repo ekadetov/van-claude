@@ -54,7 +54,7 @@ pub fn move_conversation(
         .map_err(|_| format!("Invalid status: {new_status}"))?;
     let mut st = state.lock().map_err(|e| e.to_string())?;
     st.move_conversation(&id, status);
-    let _ = st.flush();
+    st.flush().map_err(|e| e.to_string())?;
     if let Some(conv) = st.get(&id).cloned() {
         app.emit("van-claude://conversation-updated", &conv)
             .map_err(|e| e.to_string())?;
@@ -102,7 +102,7 @@ pub fn get_projects() -> Vec<ProjectManifest> {
         let display_name = decoded
             .split('/')
             .filter(|s| !s.is_empty())
-            .last()
+            .next_back()
             .unwrap_or(&name)
             .to_string();
         manifest.push(ProjectManifest {
@@ -165,6 +165,16 @@ pub async fn open_in_terminal(workspace_path: String, session_id: String) -> Cmd
 
 #[tauri::command]
 pub async fn open_in_editor(workspace_path: String, editor: String) -> CmdResult<()> {
+    let allowed_editors = [
+        "code", "cursor", "zed", "vim", "nvim", "nano", "emacs", "hx", "subl", "atom",
+    ];
+    if !allowed_editors.contains(&editor.as_str()) {
+        return Err(format!(
+            "Editor '{}' is not in the allowed list. Allowed: {}",
+            editor,
+            allowed_editors.join(", ")
+        ));
+    }
     std::process::Command::new(&editor)
         .arg(&workspace_path)
         .spawn()
