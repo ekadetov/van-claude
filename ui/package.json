@@ -13,6 +13,7 @@
     "svelte-dnd-action": "^0.9.51"
   },
   "devDependencies": {
+    "@tsconfig/svelte": "^3",
     "@sveltejs/vite-plugin-svelte": "^3",
     "svelte": "^5",
     "svelte-check": "^3",
