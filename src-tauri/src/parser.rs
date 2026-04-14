@@ -219,27 +219,31 @@ fn strip_markup_tags(text: &str) -> String {
     } else {
         text
     };
-    // Simple iterative tag stripper (avoids regex dependency for now)
+    // Simple iterative tag stripper (avoids regex dependency for now).
+    // search_from tracks where to resume scanning so non-tag '<' (e.g. `< 5`)
+    // don't stop the loop -- we skip past them and keep looking for real tags.
     let mut result = capped.to_string();
+    let mut search_from = 0;
     loop {
-        // Find an opening tag like <tag ...> or <tag>
-        if let Some(start) = result.find('<') {
-            let rest = &result[start + 1..];
-            // Extract tag name
-            let tag_end = rest.find(['>', ' ', '\n']);
-            if let Some(te) = tag_end {
-                let tag_name = &rest[..te];
-                if tag_name.chars().next().is_some_and(|c| c.is_alphabetic()) {
-                    let close_tag = format!("</{}>", tag_name);
-                    if let Some(close_pos) = result[start..].find(&close_tag) {
-                        let end = start + close_pos + close_tag.len();
-                        result.replace_range(start..end, "");
-                        continue;
-                    }
+        let Some(rel_start) = result[search_from..].find('<') else { break };
+        let start = search_from + rel_start;
+        let rest = &result[start + 1..];
+        let tag_end = rest.find(['>', ' ', '\n']);
+        if let Some(te) = tag_end {
+            let tag_name = &rest[..te];
+            if tag_name.chars().next().is_some_and(|c| c.is_alphabetic()) {
+                let close_tag = format!("</{}>", tag_name);
+                if let Some(close_pos) = result[start..].find(&close_tag) {
+                    let end = start + close_pos + close_tag.len();
+                    result.replace_range(start..end, "");
+                    // search_from stays at `start` -- re-scan from same position
+                    // after the removed content shifts everything left.
+                    continue;
                 }
             }
         }
-        break;
+        // Not a valid/matched tag -- advance past this '<' and keep scanning.
+        search_from = start + 1;
     }
     result.trim().to_string()
 }
@@ -919,6 +923,25 @@ mod tests {
         let input = "Hello <ide_opened_file>secret</ide_opened_file> world";
         let result = strip_markup_tags(input);
         assert_eq!(result, "Hello  world");
+    }
+
+    #[test]
+    fn strip_markup_tags_continues_past_comparison_operator() {
+        // A bare `<` that is not a tag (e.g. `< 5`) must not stop stripping
+        // of real tags that appear later in the string.
+        let input = "data < 5 and <secret>hidden</secret> end";
+        let result = strip_markup_tags(input);
+        assert!(!result.contains("hidden"), "tag content should be stripped");
+        assert!(result.contains("< 5"), "comparison operator must be preserved");
+    }
+
+    #[test]
+    fn strip_markup_tags_removes_multiple_tags() {
+        let input = "<a>one</a> middle <b>two</b>";
+        let result = strip_markup_tags(input);
+        assert!(!result.contains("one"));
+        assert!(!result.contains("two"));
+        assert!(result.contains("middle"));
     }
 
     #[test]
