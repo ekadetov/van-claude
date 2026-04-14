@@ -271,21 +271,22 @@ pub async fn run_refresh(app: AppHandle, state: SharedState) {
             },
         );
 
-        let Ok(files) = std::fs::read_dir(dir_entry.path()) else {
-            continue;
-        };
-        let jsonl_files: Vec<_> = files
-            .flatten()
-            .filter(|f| f.file_name().to_string_lossy().ends_with(".jsonl"))
-            .collect();
-
-        let mut project_convs: Vec<Conversation> = vec![];
-        for file in &jsonl_files {
-            if let Some(conv) = crate::parser::parse_file(&file.path()) {
-                project_convs.push(conv);
-            }
-            tokio::task::yield_now().await;
-        }
+        // Offload blocking directory reads and JSONL parsing to a thread-pool
+        // thread so the Tokio async runtime is not starved.
+        let dir_path = dir_entry.path();
+        let project_convs: Vec<Conversation> =
+            tokio::task::spawn_blocking(move || {
+                let Ok(files) = std::fs::read_dir(&dir_path) else {
+                    return vec![];
+                };
+                files
+                    .flatten()
+                    .filter(|f| f.file_name().to_string_lossy().ends_with(".jsonl"))
+                    .filter_map(|f| crate::parser::parse_file(&f.path()))
+                    .collect()
+            })
+            .await
+            .unwrap_or_default();
 
         {
             let mut st = state.lock().unwrap_or_else(|e| e.into_inner());
@@ -296,14 +297,17 @@ pub async fn run_refresh(app: AppHandle, state: SharedState) {
             st.apply_overrides(&overrides);
         }
 
-        let _ = app.emit("van-claude://conversations-updated", {
-            let st = state.lock().unwrap_or_else(|e| e.into_inner());
-            st.get_all()
-        });
-
         all_conversations.extend(project_convs);
         scanned_projects += 1;
     }
+
+    // Emit the complete conversation list once after the full scan, not on
+    // every project iteration, to avoid partial updates racing with the file
+    // watcher and to reduce frontend re-renders.
+    let _ = app.emit("van-claude://conversations-updated", {
+        let st = state.lock().unwrap_or_else(|e| e.into_inner());
+        st.get_all()
+    });
 
     let _ = app.emit(
         "van-claude://indexing-progress",
