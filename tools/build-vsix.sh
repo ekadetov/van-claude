@@ -27,4 +27,4 @@ npm run build:webview
 
 actual_version="$(node -p "require('./package.json').version")"
 tools/package-vsix.sh
-echo "Built claudine-$actual_version.vsix"
+echo "Built van-claude-$actual_version.vsix"

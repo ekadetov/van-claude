@@ -1,77 +1,54 @@
 # Quick Start
 
-Get up and running with Van Claude in under 2 minutes.
+## Prerequisites
 
-## 1. Prerequisites
+- [Rust](https://rustup.rs) (stable toolchain)
+- [Node.js](https://nodejs.org) 18+
+- [Claude Code](https://claude.ai/code) -- must have run at least once so `~/.claude/projects/` exists
 
-- [Rust + Cargo](https://rustup.rs) (stable toolchain)
-- [Node.js](https://nodejs.org) 18 or later
-- [Claude Code](https://claude.ai/code) installed and used at least once
-  (Van Claude reads the conversation logs it creates at `~/.claude/projects/`)
-
-## 2. Install Dependencies
+## Setup
 
 ```bash
-# Install root dev dependencies
-npm install
-
-# Install UI dependencies
+# Install UI build tools (one time)
 cd ui && npm install && cd ..
 ```
 
-## 3. Run in Development Mode
+## Run
 
 ```bash
 npm run dev
 ```
 
-This launches the Tauri window. The board loads all Claude Code conversations
-found under `~/.claude/projects/` automatically.
+Tauri builds the Rust backend and launches the Svelte UI automatically. The board loads all Claude Code conversations from `~/.claude/projects/`.
 
-## 4. The Board
-
-Conversations appear as cards in six columns:
-
-| Column | Meaning |
-|--------|---------|
-| **To Do** | Conversation created, no activity yet |
-| **Needs Input** | Claude asked you a question |
-| **In Progress** | Claude is actively working |
-| **In Review** | Claude finished -- review the result |
-| **Done** | Marked complete |
-| **Cancelled** | Abandoned or cancelled |
-
-Claude Code updates conversation files as you work. Van Claude watches those
-files and moves cards automatically. You can also drag cards between columns
-manually -- that placement is remembered even when files change.
-
-## 5. Open a Conversation
-
-Double-click any card to open that conversation in your terminal via
-`claude --resume <session-id>`.
-
-## 6. Search
-
-Type in the search bar to filter cards by title, description, or git branch.
-Results update as you type (300 ms debounce).
-
-## 7. Settings
-
-Click the gear icon in the toolbar to configure:
-
-- **Claude Code path** -- where your conversation logs live (default: `~/.claude`)
-- **Theme** -- dark / light / system
-- **Editor** -- terminal command used when opening conversations
-- **Show git branch** -- toggle the branch tag on each card
-
-## 8. Build for Distribution
+## Build
 
 ```bash
 npm run build
 ```
 
-The signed app bundle is written to `src-tauri/target/release/bundle/`.
+Produces a signed app bundle in `src-tauri/target/release/bundle/`.
 
----
+## The Board
 
-Questions? Open an issue at [github.com/ekadetov/van-claude/issues](https://github.com/ekadetov/van-claude/issues).
+Conversations appear as cards across six columns. Card placement updates automatically as Claude Code writes to its log files.
+
+| Column | When |
+|--------|------|
+| To Do | Conversation started, no activity yet |
+| Needs Input | Claude asked you a question |
+| In Progress | Claude is actively working |
+| In Review | Claude finished -- review the result |
+| Done | Marked complete |
+| Cancelled | Abandoned |
+
+Drag cards between columns to override placement. That position is remembered even when the underlying file changes.
+
+Double-click a card to resume the conversation in your terminal via `claude --resume`.
+
+## Tests
+
+```bash
+npm test          # Rust unit tests (20 tests)
+cd ui && npm run check   # Svelte type check
+```

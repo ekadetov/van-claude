@@ -30,7 +30,7 @@
 
 Van Claude is a VS Code extension and standalone web app that gives you a kanban-style overview of all your [Claude Code](https://docs.anthropic.com/en/docs/claude-code) and [OpenAI Codex](https://openai.com/index/codex/) conversations. It reads native JSONL session files, auto-detects status and category, and renders an interactive board directly in VS Code — or as a standalone web app in your browser.
 
-> Based on [salam/claudine](https://github.com/salam/claudine) (MIT).
+> Based on [salam/van-claude](https://github.com/salam/van-claude) (MIT).
 
 ![Van Claude kanban board screenshot](resources/screenshot.png)
 
@@ -134,13 +134,13 @@ Van Claude is a VS Code extension and standalone web app that gives you a kanban
 
 1. Open VS Code
 2. Go to the Extensions view (`Ctrl+Shift+X` / `Cmd+Shift+X`)
-3. Search for **Claudine**
+3. Search for **Van-Claude**
 4. Click **Install**
 
 ### From VSIX
 
 ```bash
-code --install-extension claudine-x.y.z.vsix
+code --install-extension van-claude-x.y.z.vsix
 ```
 
 ### From source
@@ -149,7 +149,7 @@ See [Development](#development) below.
 
 ## Standalone Mode
 
-Claudine can also run as a standalone web application outside VS Code. It starts a local server and opens the kanban board in your browser, monitoring all Claude Code and Codex projects on your machine.
+Van-Claude can also run as a standalone web application outside VS Code. It starts a local server and opens the kanban board in your browser, monitoring all Claude Code and Codex projects on your machine.
 
 ### Quick Start
 
@@ -158,7 +158,7 @@ Claudine can also run as a standalone web application outside VS Code. It starts
 npm run build:standalone && npm run build:webview && npm link
 
 # Start the standalone server
-claudine standalone
+van-claude standalone
 ```
 
 The board is served at `http://127.0.0.1:5147` by default.
@@ -166,7 +166,7 @@ The board is served at `http://127.0.0.1:5147` by default.
 ### CLI
 
 ```
-claudine <command> [options]
+van-claude <command> [options]
 
 Commands:
   standalone    Start the web server (browser-based board)
@@ -176,7 +176,7 @@ Options:
   -h, --help      Show help
 ```
 
-#### `claudine standalone`
+#### `van-claude standalone`
 
 ```
   -p, --port <number>   Port to listen on (default: 5147)
@@ -188,9 +188,9 @@ Options:
 Examples:
 
 ```bash
-claudine standalone                     # Default (port 5147, opens browser)
-claudine standalone --port 8080         # Custom port
-claudine standalone --no-open           # Don't open browser
+van-claude standalone                     # Default (port 5147, opens browser)
+van-claude standalone --port 8080         # Custom port
+van-claude standalone --no-open           # Don't open browser
 ```
 
 ### Development Shortcut
@@ -222,7 +222,7 @@ Standalone mode stores its configuration in `~/.van-claude/`:
 
 ## Usage
 
-After installation, Van Claude appears as a panel tab (alongside Terminal, Problems, etc.) labeled **Claudine**.
+After installation, Van Claude appears as a panel tab (alongside Terminal, Problems, etc.) labeled **Van-Claude**.
 
 A **Getting Started walkthrough** guides you through initial setup (also available via `Help > Get Started`).
 
@@ -254,7 +254,7 @@ Toolbar location is configurable: **sidebar** (vertical strip, default) or **tit
 
 ### Status Detection
 
-Claudine infers conversation status from message patterns:
+Van-Claude infers conversation status from message patterns:
 
 | Status | Detection |
 |--------|-----------|
@@ -267,7 +267,7 @@ Claudine infers conversation status from message patterns:
 
 ## Configuration
 
-Open VS Code Settings (`Ctrl+,` / `Cmd+,`) and search for **Claudine**.
+Open VS Code Settings (`Ctrl+,` / `Cmd+,`) and search for **Van-Claude**.
 
 | Setting | Type | Default | Description |
 |---------|------|---------|-------------|
@@ -300,7 +300,7 @@ When enabled, Van Claude uses the Claude Code CLI to generate concise titles and
 
 ## Commands
 
-Open the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`) and type "Claudine":
+Open the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`) and type "Van-Claude":
 
 | Command | Keybinding | Description |
 | ------- | ---------- | ----------- |
@@ -338,7 +338,7 @@ Keybindings shown are macOS defaults. On Windows/Linux, replace `Cmd` with `Ctrl
 ## Architecture
 
 ```
-claudine/
+van-claude/
 ├── src/                            # Extension backend (Node.js)
 │   ├── extension.ts                # Activation, command registration, service wiring
 │   ├── constants.ts                # Named constants (thresholds, delays)
@@ -433,7 +433,7 @@ The extension and webview communicate via `postMessage`. All message types are d
 
 ```bash
 git clone https://github.com/ekadetov/van-claude.git
-cd claudine
+cd van-claude
 npm install
 cd webview && npm install && cd ..
 ```
@@ -490,7 +490,7 @@ This produces a `.vsix` file you can install or distribute.
 
 ## How It Works
 
-Claudine reads Claude Code's native conversation files stored at `~/.claude/projects/<encoded-workspace-path>/*.jsonl`. Each file is a newline-delimited JSON log of a single conversation session, containing user messages, assistant responses, tool calls, and metadata.
+Van-Claude reads Claude Code's native conversation files stored at `~/.claude/projects/<encoded-workspace-path>/*.jsonl`. Each file is a newline-delimited JSON log of a single conversation session, containing user messages, assistant responses, tool calls, and metadata.
 
 The `ConversationParser` extracts:
 - **Title** — First user message (cleaned of markup tags)
@@ -529,5 +529,5 @@ Developed by [@salam](https://github.com/salam) and contributors.
 ---
 
 <p align="center">
-  <a href="https://github.com/ekadetov/van-claude">claudine.pro</a>
+  <a href="https://github.com/ekadetov/van-claude">van-claude.pro</a>
 </p>

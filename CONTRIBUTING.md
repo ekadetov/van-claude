@@ -1,6 +1,6 @@
-# Contributing to Claudine
+# Contributing to Van-Claude
 
-Thanks for your interest in contributing to Claudine! This guide will help you get started.
+Thanks for your interest in contributing to Van-Claude! This guide will help you get started.
 
 ## Development Setup
 
@@ -14,7 +14,7 @@ Thanks for your interest in contributing to Claudine! This guide will help you g
 
 ```bash
 git clone https://github.com/ekadetov/van-claude.git
-cd claudine
+cd van-claude
 npm install
 cd webview && npm install && cd ..
 ```
@@ -55,7 +55,7 @@ npm run lint
 ## Project Structure
 
 ```
-claudine/
+van-claude/
   src/
     constants.ts           # Named constants (timing, limits, etc.)
     extension.ts           # Extension activation & command registration

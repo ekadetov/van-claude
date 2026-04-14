@@ -147,8 +147,6 @@ file watcher from reverting user-made kanban moves.
 Reads and writes `~/.van-claude/config.json`. Typed `Config` struct with `#[serde(default)]`
 on every field.
 
-Fields (mirrors `ClaudineSettings` from `src/types/index.ts`):
-
 ```rust
 pub struct Config {
     pub claude_code_path: String,        // default: "~/.claude"

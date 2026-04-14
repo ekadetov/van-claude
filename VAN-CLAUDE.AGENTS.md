@@ -7,7 +7,7 @@ Claude Code agents can read the board state and move tasks between columns.
 > Van Claude automatically detects conversation status from JSONL output and
 > manages transitions (in-progress → needs-input → done) on its own.
 > You only need to send a command when you want to **override** the
-> automatic status (e.g. move a task to a different column than Claudine
+> automatic status (e.g. move a task to a different column than Van-Claude
 > would choose). A single command per action is enough — do not retry,
 > poll for results in a loop, or re-read state.json to "confirm" your
 > command worked. Repeated interactions cause event-listener cascades

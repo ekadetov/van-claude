@@ -6,7 +6,7 @@ out-standalone/
 .DS_Store
 webview/node_modules/
 webview/dist/
-.claudine/
+.van-claude/
 .env*
 .vscode/settings.json
 

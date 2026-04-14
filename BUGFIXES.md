@@ -60,14 +60,14 @@
 
 ## BUG4c — Manual drag/drop placement is not synced back to `viewLocation`
 - **Reported:** 2026-02-09
-- **Symptom:** When users move Van Claude via VS Code drag-and-drop layout controls (instead of the toggle command), the board orientation can stay wrong because `claudine.viewLocation` keeps the old value and still drives rendering.
+- **Symptom:** When users move Van Claude via VS Code drag-and-drop layout controls (instead of the toggle command), the board orientation can stay wrong because `van-claude.viewLocation` keeps the old value and still drives rendering.
 - **Root cause:** The webview layout used `settings.viewLocation` as a hard input, but there was no runtime reconciliation path to update the setting when actual placement changed externally.
 - [✔️] Fixed — board now infers effective placement from live geometry, debounces reconciliation, and writes `viewLocation` back via `updateSetting`
 
 ## BUG4d — Placement sync races and snaps board back after drag/drop
 - **Reported:** 2026-02-09
 - **Symptom:** Moving the Van Claude view between panel/sidebar can snap back immediately because extension setting writes race VS Code’s own placement persistence.
-- **Root cause:** Placement was managed by two sources of truth (`claudine.viewLocation` and VS Code layout state), causing conflicting updates.
+- **Root cause:** Placement was managed by two sources of truth (`van-claude.viewLocation` and VS Code layout state), causing conflicting updates.
 - [✔️] Fixed — removed user-facing `viewLocation` setting/command, made VS Code the single placement owner, and switched board orientation to live geometry detection
 
 ## BUG3 — Empty conversations shown on the board
@@ -220,7 +220,7 @@
 
 - **Reported:** 2026-03-11
 - **Symptom:** On Windows, Van Claude cannot find any conversations. The extension logs "No project dir found for workspace" for every workspace folder.
-- **Root cause:** `encodeWorkspacePath()` replaces `/` and `.` with `-`, but Windows paths use `\` as separators and `:` after drive letters (e.g. `C:\Users\foo\project`). Claude Code encodes these paths by replacing all separators, dots, and colons with `-`. Claudine's regex `/[/.]/g` missed `\` and `:`, so the encoded path didn't match the directory on disk.
+- **Root cause:** `encodeWorkspacePath()` replaces `/` and `.` with `-`, but Windows paths use `\` as separators and `:` after drive letters (e.g. `C:\Users\foo\project`). Claude Code encodes these paths by replacing all separators, dots, and colons with `-`. Van-Claude's regex `/[/.]/g` missed `\` and `:`, so the encoded path didn't match the directory on disk.
 - [✔️] Fixed — changed regex from `/[/.]/g` to `/[/\\.:]/g` to also replace backslashes and colons
 
 ## BUG18 — Conversations with background agents not shown as "In Progress" and missing agent dots
@@ -244,7 +244,7 @@
 - **Symptom:** VS Code popup "Rate limit hit — resets 10am (Europe/Zurich)" appears even when there is no active rate limit. The popup shows but the yellow banner in the kanban board does not.
 - **Root cause:** Three compounding issues:
   1. When a rate-limit message has no `entry.timestamp`, `parseResetTime` falls back to `new Date()` — same defect as BUG7 but in the missing-timestamp path. Each restart recomputes a future reset time.
-  2. `RATE_LIMIT_PATTERN` matches text in conversations that *discuss* rate limits (e.g. while developing Claudine). A long Claude response quoting the rate-limit message triggers a false positive.
+  2. `RATE_LIMIT_PATTERN` matches text in conversations that *discuss* rate limits (e.g. while developing Van-Claude). A long Claude response quoting the rate-limit message triggers a false positive.
   3. `hasRecentRateLimit` returns `true` when both `rateLimitResetTime` and `timestamp` are undefined (no-data fallback is overly aggressive).
   4. `detectStatus` checks message-level `isRateLimited` without time validation, marking expired rate limits as `needs-input`.
 - [✔️] Fixed — four changes in ConversationParser: (1) `parseResetTime` no longer called when `messageDate` is undefined, (2) `RATE_LIMIT_PATTERN` only checked on short text blocks (<200 chars), (3) `hasRecentRateLimit` returns false when both timestamp and reset time are missing, (4) `detectStatus` uses time-aware rate limit check
@@ -293,7 +293,7 @@
 
 - **Reported:** 2026-03-26
 - **Symptom:** Clicking a Codex task card opens the Codex sidebar panel, but doesn't navigate to the specific conversation. The user has to find it manually.
-- **Root cause:** The Codex VS Code extension (`openai.chatgpt`) does not expose a command to open a specific conversation by ID — only `chatgpt.openSidebar` is available. This is a limitation of the Codex extension's public API, not of Claudine. Once Codex exposes such a command, `CodexEditorCommands.openConversation` can be updated.
+- **Root cause:** The Codex VS Code extension (`openai.chatgpt`) does not expose a command to open a specific conversation by ID — only `chatgpt.openSidebar` is available. This is a limitation of the Codex extension's public API, not of Van-Claude. Once Codex exposes such a command, `CodexEditorCommands.openConversation` can be updated.
 - [ ] Blocked on Codex extension API
 
 ## BUG8b — AI summarization produces no summaries and toggle-off has no effect

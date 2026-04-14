@@ -53,16 +53,16 @@ jobs:
         env:
           VSCE_PAT: ${{ secrets.VSCE_PAT }}
           RELEASE_VERSION: ${{ steps.version.outputs.version }}
-        run: npx @vscode/vsce publish --no-dependencies --packagePath "claudine-${RELEASE_VERSION}.vsix"
+        run: npx @vscode/vsce publish --no-dependencies --packagePath "van-claude-${RELEASE_VERSION}.vsix"
 
       - name: Publish to Open VSX
         env:
           OVSX_PAT: ${{ secrets.OVSX_PAT }}
           RELEASE_VERSION: ${{ steps.version.outputs.version }}
-        run: npx ovsx publish "claudine-${RELEASE_VERSION}.vsix" -p "$OVSX_PAT"
+        run: npx ovsx publish "van-claude-${RELEASE_VERSION}.vsix" -p "$OVSX_PAT"
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          files: claudine-${{ steps.version.outputs.version }}.vsix
+          files: van-claude-${{ steps.version.outputs.version }}.vsix
           generate_release_notes: true

@@ -56,7 +56,7 @@ API keys were stored via `vscode.workspace.getConfiguration().update()`, writing
 
 **File:** `src/providers/KanbanViewProvider.ts`
 
-The `updateSetting` message handler accepted any `message.key` and passed it directly to `config.update()`. An attacker who compromised the webview could modify any `claudine.*` setting, including `claudeCodePath` (redirecting the extension to read attacker-controlled files).
+The `updateSetting` message handler accepted any `message.key` and passed it directly to `config.update()`. An attacker who compromised the webview could modify any `van-claude.*` setting, including `claudeCodePath` (redirecting the extension to read attacker-controlled files).
 
 **Fix:** Added an allowlist of permitted setting keys. API key updates are now routed through the secret storage path separately.
 

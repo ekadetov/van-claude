@@ -151,7 +151,7 @@
 
 ## Standalone Web Server Mode
 
-- [x] CLI: `claudine standalone [--port] [--host] [--no-open]`
+- [x] CLI: `van-claude standalone [--port] [--host] [--no-open]`
 - [x] HTTP + WebSocket server (default port 5147)
 - [x] Per-session auth token for WebSocket messages
 - [x] Multi-project view with collapsible, resizable project panes
