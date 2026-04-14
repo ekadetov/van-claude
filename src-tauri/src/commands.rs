@@ -118,15 +118,24 @@ pub fn get_projects() -> Vec<ProjectManifest> {
     manifest
 }
 
+fn is_valid_session_id(id: &str) -> bool {
+    !id.is_empty() && id.chars().all(|c| c.is_ascii_hexdigit() || c == '-')
+}
+
 #[tauri::command]
 pub async fn open_in_terminal(workspace_path: String, session_id: String) -> CmdResult<()> {
-    let resume_cmd = format!("claude --resume {}", session_id);
+    if !is_valid_session_id(&session_id) {
+        return Err("Invalid session ID format".into());
+    }
     #[cfg(target_os = "macos")]
     {
-        let cwd = workspace_path.replace('\'', "'\\''");
+        // Shell-escape single quotes for the `cd '...'` part,
+        // then AppleScript-escape backslashes and double-quotes for the do script "..." context.
+        let cwd_shell = workspace_path.replace('\'', "'\\''");
+        let cwd_as = cwd_shell.replace('\\', "\\\\").replace('"', "\\\"");
         let script = format!(
-            "tell application \"Terminal\" to do script \"cd '{}' && {}\"",
-            cwd, resume_cmd
+            "tell application \"Terminal\" to do script \"cd '{}' && claude --resume {}\"",
+            cwd_as, session_id
         );
         std::process::Command::new("osascript")
             .args(["-e", &script])
@@ -135,11 +144,12 @@ pub async fn open_in_terminal(workspace_path: String, session_id: String) -> Cmd
     }
     #[cfg(target_os = "linux")]
     {
-        let shell_cmd = format!("{}; exec bash", resume_cmd);
+        // Pass args as separate tokens -- no shell interpolation of session_id.
+        let resume_cmd = format!("claude --resume {}; exec bash", session_id);
         let tried = [
-            ("gnome-terminal", vec!["--", "bash", "-c", &shell_cmd]),
-            ("konsole", vec!["-e", "bash", "-c", &shell_cmd]),
-            ("xterm", vec!["-e", "bash", "-c", &shell_cmd]),
+            ("gnome-terminal", vec!["--", "bash", "-c", resume_cmd.as_str()]),
+            ("konsole", vec!["-e", "bash", "-c", resume_cmd.as_str()]),
+            ("xterm", vec!["-e", "bash", "-c", resume_cmd.as_str()]),
         ];
         for (cmd, args) in &tried {
             if std::process::Command::new(cmd)
@@ -155,6 +165,7 @@ pub async fn open_in_terminal(workspace_path: String, session_id: String) -> Cmd
     }
     #[cfg(target_os = "windows")]
     {
+        let resume_cmd = format!("claude --resume {}", session_id);
         std::process::Command::new("wt")
             .args(["-d", &workspace_path, "cmd", "/k", &resume_cmd])
             .spawn()
@@ -337,5 +348,20 @@ mod tests {
     fn resolve_absolute_path_unchanged() {
         let result = resolve_claude_path("/tmp/test");
         assert_eq!(result, std::path::PathBuf::from("/tmp/test"));
+    }
+
+    #[test]
+    fn session_id_validation_accepts_uuid() {
+        assert!(is_valid_session_id("550e8400-e29b-41d4-a716-446655440000"));
+        assert!(is_valid_session_id("abc123"));
+    }
+
+    #[test]
+    fn session_id_validation_rejects_injection() {
+        assert!(!is_valid_session_id(""));
+        assert!(!is_valid_session_id("abc; rm -rf /"));
+        assert!(!is_valid_session_id("abc\"malicious"));
+        assert!(!is_valid_session_id("id && curl evil.com"));
+        assert!(!is_valid_session_id("$(whoami)"));
     }
 }
