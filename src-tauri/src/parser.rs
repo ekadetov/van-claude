@@ -248,7 +248,8 @@ fn truncate(s: &str, max: usize) -> String {
     if s.len() <= max {
         s.to_string()
     } else {
-        format!("{}...", &s[..max.saturating_sub(3)])
+        let boundary = s.floor_char_boundary(max.saturating_sub(3));
+        format!("{}...", &s[..boundary])
     }
 }
 
@@ -304,10 +305,9 @@ fn extract_last_message(messages: &[ParsedMessage]) -> String {
         .collect::<Vec<_>>()
         .join("\n");
     if last_two.len() > MAX_LAST_MSG_LEN {
-        format!(
-            "[...] {}",
-            &last_two[last_two.len().saturating_sub(MAX_LAST_MSG_LEN - 6)..]
-        )
+        let start = last_two.len().saturating_sub(MAX_LAST_MSG_LEN - 6);
+        let safe_start = last_two.floor_char_boundary(start);
+        format!("[...] {}", &last_two[safe_start..])
     } else {
         last_two
     }
@@ -817,7 +817,8 @@ fn format_tool_summary(tool_name: &str, input: &serde_json::Value) -> Option<Str
             .map(shorten_path),
         "Bash" => input.get("command").and_then(|v| v.as_str()).map(|c| {
             if c.len() > 80 {
-                format!("{}...", &c[..77])
+                let b = c.floor_char_boundary(77);
+                format!("{}...", &c[..b])
             } else {
                 c.to_string()
             }
@@ -967,5 +968,29 @@ mod tests {
         assert!(is_excluded_project_dir("-tmp-mysession").is_some()); // /tmp/
         assert!(is_excluded_project_dir("-Users-alice-.Trash-file").is_some()); // /.Trash/
         assert!(is_excluded_project_dir("-Users-alice-myproject").is_none());
+    }
+
+    /// BUG-T3: truncate must not panic on multi-byte UTF-8 input
+    #[test]
+    fn truncate_multibyte_does_not_panic() {
+        // Emoji are 4 bytes each; slicing at byte 77 would land mid-codepoint
+        let emoji_string: String = std::iter::repeat('🦀').take(30).collect(); // 120 bytes
+        let result = truncate(&emoji_string, 80);
+        assert!(result.ends_with("..."));
+        assert!(result.is_ascii() || result.chars().all(|c| c.is_alphanumeric() || c == '.' || c == '🦀'));
+    }
+
+    #[test]
+    fn truncate_ascii_unchanged_when_short() {
+        let s = "hello";
+        assert_eq!(truncate(s, 80), "hello");
+    }
+
+    #[test]
+    fn truncate_ascii_truncated_with_ellipsis() {
+        let s = "a".repeat(100);
+        let result = truncate(&s, 80);
+        assert!(result.ends_with("..."));
+        assert!(result.len() <= 80);
     }
 }
