@@ -1,4 +1,4 @@
-use notify::{RecommendedWatcher, RecursiveMode, Watcher};
+use notify::RecursiveMode;
 use notify_debouncer_mini::{new_debouncer, DebouncedEvent};
 use std::path::PathBuf;
 use std::sync::mpsc;
@@ -13,6 +13,10 @@ pub enum WatchEvent {
 /// Spawn a background thread that watches `base_path` recursively.
 /// Sends `WatchEvent` to the returned channel.
 /// Debounces bursts with a 200ms stability window.
+///
+/// Note: `WatchEvent::Deleted` is detected via `path.exists()` after the debounce window.
+/// If a file is atomically replaced (delete+create) within the debounce window,
+/// the event may be classified as `Changed` rather than `Deleted`.
 pub fn start(base_path: PathBuf) -> tokio_mpsc::UnboundedReceiver<WatchEvent> {
     let (tx, rx) = tokio_mpsc::unbounded_channel::<WatchEvent>();
 
@@ -48,7 +52,7 @@ pub fn start(base_path: PathBuf) -> tokio_mpsc::UnboundedReceiver<WatchEvent> {
             };
 
             for event in events {
-                let path = event.path.clone();
+                let path = event.path;
                 // Only care about .jsonl files; ignore subagent files
                 let path_str = path.to_string_lossy();
                 if !path_str.ends_with(".jsonl") {
@@ -66,7 +70,9 @@ pub fn start(base_path: PathBuf) -> tokio_mpsc::UnboundedReceiver<WatchEvent> {
                     WatchEvent::Deleted(path)
                 };
 
-                let _ = tx.send(watch_event);
+                if tx.send(watch_event).is_err() {
+                    break; // receiver dropped, stop watching
+                }
             }
         }
     });
