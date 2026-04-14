@@ -1,21 +1,31 @@
 use serde::{Deserialize, Serialize};
 use std::path::PathBuf;
 
-fn default_claude_code_path() -> String { "~/.claude".into() }
-fn default_true() -> bool { true }
-fn default_none_str() -> String { "none".into() }
-fn default_auto_theme() -> String { "auto".into() }
-fn default_monitored_workspace() -> MonitoredWorkspace { MonitoredWorkspace::Auto }
+fn default_claude_code_path() -> String {
+    "~/.claude".into()
+}
+fn default_true() -> bool {
+    true
+}
+fn default_none_str() -> String {
+    "none".into()
+}
+fn default_auto_theme() -> String {
+    "auto".into()
+}
+fn default_monitored_workspace() -> MonitoredWorkspace {
+    MonitoredWorkspace::Auto
+}
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(tag = "mode", rename_all = "camelCase")]
 pub enum MonitoredWorkspace {
     Auto,
     Single { path: String },
-    Multi  { paths: Vec<String> },
+    Multi { paths: Vec<String> },
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Config {
     #[serde(default = "default_claude_code_path")]
@@ -40,7 +50,17 @@ pub struct Config {
 
 impl Default for Config {
     fn default() -> Self {
-        serde_json::from_str("{}").unwrap()
+        Self {
+            claude_code_path: default_claude_code_path(),
+            show_task_description: true,
+            show_task_latest: true,
+            show_task_git_branch: true,
+            enable_summarization: false,
+            image_generation_api: default_none_str(),
+            auto_restart_after_rate_limit: false,
+            monitored_workspace: MonitoredWorkspace::Auto,
+            theme: default_auto_theme(),
+        }
     }
 }
 
@@ -57,8 +77,14 @@ pub fn load() -> Config {
         return Config::default();
     }
     match std::fs::read_to_string(&path) {
-        Ok(s) => serde_json::from_str(&s).unwrap_or_default(),
-        Err(_) => Config::default(),
+        Ok(s) => serde_json::from_str(&s).unwrap_or_else(|e| {
+            eprintln!("[van-claude] config parse error, using defaults: {e}");
+            Config::default()
+        }),
+        Err(e) => {
+            eprintln!("[van-claude] config read error, using defaults: {e}");
+            Config::default()
+        }
     }
 }
 
@@ -67,9 +93,10 @@ pub fn save(config: &Config) -> std::io::Result<()> {
     if let Some(parent) = path.parent() {
         std::fs::create_dir_all(parent)?;
     }
-    let json = serde_json::to_string_pretty(config)
-        .map_err(|e| std::io::Error::new(std::io::ErrorKind::Other, e))?;
-    std::fs::write(path, json)
+    let json = serde_json::to_string_pretty(config).map_err(std::io::Error::other)?;
+    let tmp_path = path.with_extension("json.tmp");
+    std::fs::write(&tmp_path, json)?;
+    std::fs::rename(&tmp_path, &path)
 }
 
 #[cfg(test)]
