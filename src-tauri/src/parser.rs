@@ -215,7 +215,7 @@ pub fn is_excluded_project_dir(encoded: &str) -> Option<String> {
 /// Strip XML-like tags and their content. Mirrors ConversationParser.stripMarkupTags.
 fn strip_markup_tags(text: &str) -> String {
     let capped = if text.len() > MAX_MARKUP_STRIP_LEN {
-        &text[..MAX_MARKUP_STRIP_LEN]
+        &text[..text.floor_char_boundary(MAX_MARKUP_STRIP_LEN)]
     } else {
         text
     };
@@ -226,10 +226,10 @@ fn strip_markup_tags(text: &str) -> String {
         if let Some(start) = result.find('<') {
             let rest = &result[start + 1..];
             // Extract tag name
-            let tag_end = rest.find(|c: char| c == '>' || c == ' ' || c == '\n');
+            let tag_end = rest.find(['>', ' ', '\n']);
             if let Some(te) = tag_end {
                 let tag_name = &rest[..te];
-                if tag_name.chars().next().map_or(false, |c| c.is_alphabetic()) {
+                if tag_name.chars().next().is_some_and(|c| c.is_alphabetic()) {
                     let close_tag = format!("</{}>", tag_name);
                     if let Some(close_pos) = result[start..].find(&close_tag) {
                         let end = start + close_pos + close_tag.len();
@@ -406,7 +406,9 @@ fn detect_status(
             "please confirm",
             "please approve",
         ];
-        let last_msg = messages.last().unwrap();
+        let last_msg = messages
+            .last()
+            .expect("messages is non-empty, checked at function entry");
         if question_patterns.iter().any(|p| content.contains(p)) && std::ptr::eq(la, last_msg) {
             return ConversationStatus::NeedsInput;
         }
@@ -431,7 +433,9 @@ fn detect_status(
         }
     }
 
-    let last_msg = messages.last().unwrap();
+    let last_msg = messages
+        .last()
+        .expect("messages is non-empty, checked at function entry");
     if last_msg.role == "user" {
         return ConversationStatus::InProgress;
     }
@@ -614,7 +618,9 @@ fn parse_message(entry: &JsonlEntry, msg: &ApiMessage) -> Option<ParsedMessage> 
                     tool_result_hint = Some(if lines.len() > 3 {
                         format!("{} lines of output", lines.len())
                     } else {
-                        let brief = &result_text.trim()[..result_text.trim().len().min(100)];
+                        let trimmed = result_text.trim();
+                        let brief_len = trimmed.floor_char_boundary(100);
+                        let brief = &trimmed[..brief_len];
                         brief.to_string()
                     });
                 }
@@ -957,7 +963,9 @@ mod tests {
 
     #[test]
     fn is_excluded_detects_temp_dirs() {
-        assert!(is_excluded_project_dir("-private-var-folders-abc").is_some());
+        assert!(is_excluded_project_dir("-private-var-folders-abc").is_some()); // /var/folders/
+        assert!(is_excluded_project_dir("-tmp-mysession").is_some()); // /tmp/
+        assert!(is_excluded_project_dir("-Users-alice-.Trash-file").is_some()); // /.Trash/
         assert!(is_excluded_project_dir("-Users-alice-myproject").is_none());
     }
 }
