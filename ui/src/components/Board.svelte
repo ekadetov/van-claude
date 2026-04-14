@@ -12,8 +12,11 @@
     { id: 'cancelled',   label: 'Cancelled' },
   ];
 
-  $: filtered = ($searchResults && $searchResults.length > 0)
-    ? $conversations.filter(c => $searchResults!.includes(c.id))
+  $: resultSet = ($searchResults && $searchResults.length > 0)
+    ? new Set($searchResults)
+    : null;
+  $: filtered = resultSet
+    ? $conversations.filter(c => resultSet!.has(c.id))
     : $conversations;
 </script>
 
