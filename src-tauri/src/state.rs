@@ -116,9 +116,16 @@ impl AppState {
     pub(crate) fn apply_overrides(&mut self, overrides: &PersistedOverrides) {
         for (id, status_str) in &overrides.moves {
             if let Some(conv) = self.conversations.get_mut(id) {
-                if let Ok(status) = serde_json::from_str(status_str) {
-                    conv.status = status;
-                    conv.manually_moved = true;
+                match serde_json::from_str(status_str) {
+                    Ok(status) => {
+                        conv.status = status;
+                        conv.manually_moved = true;
+                    }
+                    Err(e) => {
+                        eprintln!(
+                            "[van-claude] Failed to restore override for {id}: {e} (stored: {status_str})"
+                        );
+                    }
                 }
             }
         }
