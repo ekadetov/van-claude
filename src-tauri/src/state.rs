@@ -6,7 +6,7 @@ use crate::types::{Conversation, ConversationStatus};
 
 /// Persisted overrides: manually-moved statuses that survive restarts.
 #[derive(serde::Serialize, serde::Deserialize, Default, Debug)]
-struct PersistedOverrides {
+pub(crate) struct PersistedOverrides {
     /// Maps session ID -> status string for manually-moved conversations.
     moves: HashMap<String, String>,
 }
